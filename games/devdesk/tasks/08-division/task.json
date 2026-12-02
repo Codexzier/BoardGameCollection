@@ -1,0 +1,84 @@
+{
+  "id": "08-division",
+  "title": "Absturz bei Division durch 0",
+  "short": "Produktion heute Nacht abgestürzt: Division durch 0 im Abrechnungsmodul.",
+  "description": "Die Produktion ist heute Nacht abgestürzt: Division durch 0 im Abrechnungsmodul. Der Bereitschaftsdienst bittet dringend um einen Fix – jede Stunde Ausfall kostet richtig Geld!\n\nteilen() soll bei b == 0 eine Ausnahme werfen (throw). In main() wird teilen() in einem try-Block aufgerufen und der Fehler mit catch abgefangen und gemeldet.",
+  "difficulty": 4,
+  "urgency": 3,
+  "signal": "Produktion abgestürzt, jede Stunde Ausfall kostet Geld",
+  "start": "start.cpp",
+  "hints": [
+    "In teilen(): if (b == 0) throw std::invalid_argument(\"Division durch 0\");",
+    "In main(): try { … teilen(10, 0) … } catch (const std::exception& e) { std::cerr << e.what(); }"
+  ],
+  "thresholds": {
+    "pass": 80,
+    "fail": 50
+  },
+  "rules": [
+    {
+      "type": "requires_function",
+      "name": "teilen",
+      "params": [
+        "double",
+        "double"
+      ],
+      "returns": "double",
+      "weight": 1,
+      "ok": "Funktion teilen(double, double) vorhanden",
+      "fail": "Funktion teilen(double, double) fehlt"
+    },
+    {
+      "type": "contains",
+      "in": "teilen",
+      "node": "if_statement",
+      "condition_literal": 0,
+      "weight": 2,
+      "ok": "Prüfung auf 0 vor der Division",
+      "fail": "Prüfung auf b == 0 fehlt"
+    },
+    {
+      "type": "contains",
+      "in": "teilen",
+      "node": "throw_statement",
+      "weight": 3,
+      "ok": "Ausnahme bei ungültiger Eingabe (throw)",
+      "fail": "Kein throw bei ungültiger Eingabe"
+    },
+    {
+      "type": "contains",
+      "in": "main",
+      "node": "try_statement",
+      "weight": 2,
+      "ok": "Aufruf in einem try-Block",
+      "fail": "try-Block in main() fehlt"
+    },
+    {
+      "type": "contains",
+      "in": "main",
+      "node": "catch_clause",
+      "weight": 2,
+      "ok": "Fehler wird mit catch abgefangen",
+      "fail": "catch fehlt"
+    },
+    {
+      "type": "contains",
+      "in": "main",
+      "node": "call_expression",
+      "call": "teilen",
+      "inside": "try_statement",
+      "weight": 1,
+      "ok": "teilen() wird im try-Block aufgerufen",
+      "fail": "teilen() wird nicht im try-Block aufgerufen"
+    }
+  ],
+  "solutions": {
+    "correct": [
+      "loesung-1.cpp",
+      "loesung-2.cpp"
+    ],
+    "wrong": [
+      "falsch-1.cpp"
+    ]
+  }
+}

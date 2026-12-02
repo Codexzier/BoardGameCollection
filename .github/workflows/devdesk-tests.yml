@@ -1,0 +1,35 @@
+# Automatischer Test für DevDesk – C++.
+# Läuft nur, wenn sich DevDesk, der Parser oder dieser Workflow ändern.
+# Unabhängig von GitHub Pages: Die Webseite wird weiterhin direkt aus dem Branch ausgeliefert.
+#
+# Geprüft wird: Für jede Aufgabe bestehen beide Musterlösungen, falsche Lösungen fallen durch,
+# Syntaxfehler werden mit Zeilennummer gemeldet, und im Projekt wird kein Code kompiliert oder ausgeführt.
+name: DevDesk-Tests
+
+on:
+  push:
+    paths:
+      - 'games/devdesk/**'
+      - 'assets/lib/tree-sitter/**'
+      - '.github/workflows/devdesk-tests.yml'
+  pull_request:
+    paths:
+      - 'games/devdesk/**'
+      - 'assets/lib/tree-sitter/**'
+      - '.github/workflows/devdesk-tests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Prüfregeln testen
+        run: node games/devdesk/test/run-tests.mjs

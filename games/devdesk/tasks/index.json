@@ -1,0 +1,24 @@
+{
+  "days": [
+    {
+      "id": "tag-1",
+      "name": "Arbeitstag 1",
+      "tasks": [
+        "01-summe",
+        "02-umdrehen",
+        "03-palindrom",
+        "04-tabelle"
+      ]
+    },
+    {
+      "id": "tag-2",
+      "name": "Arbeitstag 2",
+      "tasks": [
+        "05-haeufigstes",
+        "06-bankkonto",
+        "07-sortieren",
+        "08-division"
+      ]
+    }
+  ]
+}

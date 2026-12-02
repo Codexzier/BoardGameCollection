@@ -1,0 +1,94 @@
+{
+  "id": "06-bankkonto",
+  "title": "Überziehung verhindern",
+  "short": "Revision schlägt Alarm: Konten lassen sich überziehen – vor dem nächsten Zahlungslauf beheben.",
+  "description": "Sicherheitsprüfung hat Alarm geschlagen: Konten lassen sich beliebig überziehen! Die Revision will das sofort behoben haben, bevor der nächste Zahlungslauf startet.\n\nBaue die Klasse BankKonto: Der Kontostand ist privat. Öffentlich gibt es einzahlen(), abheben() und kontostand(). abheben() gibt false zurück und ändert nichts, wenn nicht genug Geld vorhanden ist.",
+  "difficulty": 3,
+  "urgency": 3,
+  "signal": "Sicherheitsprüfung, sofort beheben, bevor der Zahlungslauf startet",
+  "start": "start.cpp",
+  "hints": [
+    "Der Kontostand gehört in einen private:-Abschnitt (z. B. double stand = 0;), die Methoden in public:.",
+    "In abheben() zuerst prüfen: if (betrag > stand) return false; – erst danach abziehen."
+  ],
+  "thresholds": {
+    "pass": 80,
+    "fail": 50
+  },
+  "rules": [
+    {
+      "type": "class_structure",
+      "name": "BankKonto",
+      "private_members": 1,
+      "methods": [
+        "einzahlen",
+        "abheben",
+        "kontostand"
+      ],
+      "weight": 3,
+      "ok": "Klasse BankKonto mit privatem Kontostand und öffentlichen Methoden",
+      "fail": "Klassenaufbau unvollständig"
+    },
+    {
+      "type": "contains",
+      "in": "einzahlen",
+      "node": "assignment_expression",
+      "weight": 2,
+      "ok": "einzahlen() verändert den Kontostand",
+      "fail": "einzahlen() verändert den Kontostand nicht"
+    },
+    {
+      "type": "contains",
+      "in": "abheben",
+      "node": "if_statement",
+      "condition_ops": [
+        "<",
+        ">",
+        "<=",
+        ">="
+      ],
+      "weight": 3,
+      "ok": "abheben() prüft auf Überziehung",
+      "fail": "abheben() prüft nicht auf Überziehung"
+    },
+    {
+      "type": "contains",
+      "in": "abheben",
+      "node": "assignment_expression",
+      "weight": 1,
+      "ok": "abheben() verringert den Kontostand",
+      "fail": "abheben() verändert den Kontostand nicht"
+    },
+    {
+      "type": "returns",
+      "in": "kontostand",
+      "not_literal": true,
+      "weight": 1,
+      "ok": "kontostand() liefert den gespeicherten Stand",
+      "fail": "kontostand() liefert einen festen Wert"
+    },
+    {
+      "type": "contains",
+      "in": "einzahlen",
+      "node": "if_statement",
+      "condition_ops": [
+        "<",
+        "<=",
+        ">",
+        ">="
+      ],
+      "weight": 1,
+      "ok": "einzahlen() lehnt ungültige Beträge ab",
+      "fail": "einzahlen() prüft negative Beträge nicht"
+    }
+  ],
+  "solutions": {
+    "correct": [
+      "loesung-1.cpp",
+      "loesung-2.cpp"
+    ],
+    "wrong": [
+      "falsch-1.cpp"
+    ]
+  }
+}

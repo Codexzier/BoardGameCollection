@@ -1,0 +1,107 @@
+{
+  "id": "04-tabelle",
+  "title": "Messwert-Tabelle exportieren",
+  "short": "Blockiert das Release heute um 16 Uhr: Export der Messwert-Tabelle fehlt.",
+  "description": "Achtung: Das blockiert das Release heute um 16 Uhr! Der Export der Messwert-Tabelle fehlt noch, ohne ihn kann QA nicht freigeben.\n\nSchreibe tabelleAusgeben(), die jeden Wert mit seiner Position ausgibt, z. B. \"[0][2] = 17\". Die Tabelle ist ein std::vector<std::vector<int>> – Zeilen können unterschiedlich lang sein.",
+  "difficulty": 2,
+  "urgency": 3,
+  "signal": "Blockiert das Release heute um 16 Uhr",
+  "start": "start.cpp",
+  "hints": [
+    "Du brauchst zwei verschachtelte Schleifen: außen über die Zeilen, innen über die Spalten der aktuellen Zeile.",
+    "Nimm zwei verschiedene Indexvariablen (z. B. zeile und spalte) und greife mit tabelle[zeile][spalte] zu. Die innere Grenze ist tabelle[zeile].size()."
+  ],
+  "thresholds": {
+    "pass": 80,
+    "fail": 50
+  },
+  "rules": [
+    {
+      "type": "requires_function",
+      "name": "tabelleAusgeben",
+      "params": [
+        "const std::vector<std::vector<int>>&"
+      ],
+      "weight": 1,
+      "ok": "Funktion tabelleAusgeben(...) vorhanden",
+      "fail": "Funktion tabelleAusgeben(const std::vector<std::vector<int>>&) fehlt"
+    },
+    {
+      "type": "loop_count",
+      "in": "tabelleAusgeben",
+      "min": 1,
+      "weight": 1,
+      "ok": "Äußere Schleife über die Zeilen gefunden",
+      "fail": "Äußere Schleife über die Zeilen fehlt"
+    },
+    {
+      "type": "nested_loops",
+      "in": "tabelleAusgeben",
+      "depth": 2,
+      "weight": 2,
+      "ok": "Innere Schleife über die Spalten gefunden",
+      "fail": "Innere Schleife über die Spalten fehlt"
+    },
+    {
+      "type": "loop_variants",
+      "in": "tabelleAusgeben",
+      "allowed": [
+        "for",
+        "while",
+        "range_for",
+        "for_each"
+      ],
+      "weight": 1,
+      "ok": "Schleifenarten zulässig (for, while, range-for, for_each)",
+      "fail": "Nicht vorgesehene Schleifenart"
+    },
+    {
+      "type": "distinct_index_vars",
+      "in": "tabelleAusgeben",
+      "min": 2,
+      "weight": 2,
+      "ok": "Zeile und Spalte haben eigene Indexvariablen",
+      "fail": "Schleifen nutzen dieselbe Indexvariable"
+    },
+    {
+      "type": "loop_bound",
+      "in": "tabelleAusgeben",
+      "fatal": true,
+      "weight": 2,
+      "ok": "Schleifengrenzen nutzen die Größe der Tabelle",
+      "fail": "Schleifengrenze fehlerhaft"
+    },
+    {
+      "type": "access_pattern",
+      "in": "tabelleAusgeben",
+      "dims": 2,
+      "weight": 3,
+      "ok": "Zugriff auf tabelle[zeile][spalte] gefunden",
+      "fail": "Zugriff auf tabelle[zeile][spalte] fehlt"
+    },
+    {
+      "type": "uses_any",
+      "in": "tabelleAusgeben",
+      "kind": "any",
+      "any": [
+        "std::cout",
+        "printf",
+        "std::print",
+        "std::println"
+      ],
+      "weight": 1,
+      "ok": "Werte werden ausgegeben",
+      "fail": "Ausgabe (z. B. std::cout) fehlt"
+    }
+  ],
+  "solutions": {
+    "correct": [
+      "loesung-1.cpp",
+      "loesung-2.cpp"
+    ],
+    "wrong": [
+      "falsch-1.cpp",
+      "falsch-2.cpp"
+    ]
+  }
+}
