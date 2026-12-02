@@ -1,0 +1,120 @@
+{
+  "id": "05-haeufigstes",
+  "title": "Bestseller ermitteln",
+  "short": "Marketing fragt, ob man irgendwann den Bestseller automatisch ermitteln könnte.",
+  "description": "Marketing fragt, ob man irgendwann mal das meistverkaufte Produkt automatisch ermitteln könnte. Wäre schön für den nächsten Newsletter – kein Stress, wenn es diese Woche nicht klappt.\n\nSchreibe haeufigstes(): Sie gibt die Produktnummer zurück, die im Vektor am häufigsten vorkommt. Bei einem leeren Vektor: -1.",
+  "difficulty": 3,
+  "urgency": 1,
+  "signal": "Irgendwann … kein Stress, wenn es diese Woche nicht klappt",
+  "start": "start.cpp",
+  "hints": [
+    "Zähle mit einer std::unordered_map<int, int>: ++anzahl[produkt] für jeden Verkauf.",
+    "Danach in einer zweiten Schleife über die Map das Paar mit der größten Anzahl merken – oder std::max_element mit Lambda."
+  ],
+  "thresholds": {
+    "pass": 80,
+    "fail": 50
+  },
+  "rules": [
+    {
+      "type": "requires_function",
+      "name": "haeufigstes",
+      "params": [
+        "const std::vector<int>&"
+      ],
+      "returns": "int",
+      "weight": 1,
+      "ok": "Funktion haeufigstes(const std::vector<int>&) vorhanden",
+      "fail": "Funktion haeufigstes(const std::vector<int>&) fehlt"
+    },
+    {
+      "type": "uses_any",
+      "in": "haeufigstes",
+      "kind": "type",
+      "any": [
+        "std::map",
+        "std::unordered_map"
+      ],
+      "weight": 3,
+      "ok": "Zählen mit std::map oder std::unordered_map",
+      "fail": "Keine std::map / std::unordered_map zum Zählen"
+    },
+    {
+      "type": "accumulator",
+      "in": "haeufigstes",
+      "target": "subscript",
+      "weight": 2,
+      "ok": "Häufigkeiten werden in der Schleife gezählt",
+      "fail": "Zählen der Häufigkeiten (z. B. ++anzahl[x]) fehlt"
+    },
+    {
+      "type": "one_of",
+      "in": "haeufigstes",
+      "weight": 3,
+      "rules": [
+        {
+          "type": "max_search"
+        },
+        {
+          "type": "uses_any",
+          "kind": "call",
+          "any": [
+            "std::max_element"
+          ]
+        }
+      ],
+      "ok": "Suche nach dem Maximum gefunden",
+      "fail": "Suche nach dem Maximum fehlt"
+    },
+    {
+      "type": "one_of",
+      "in": "haeufigstes",
+      "weight": 1,
+      "rules": [
+        {
+          "type": "uses_any",
+          "kind": "call",
+          "any": [
+            "empty"
+          ]
+        },
+        {
+          "type": "contains",
+          "node": "if_statement",
+          "condition_literal": 0
+        }
+      ],
+      "ok": "Sonderfall „leerer Vektor“ behandelt",
+      "fail": "Sonderfall „leerer Vektor“ nicht geprüft"
+    },
+    {
+      "type": "returns",
+      "in": "haeufigstes",
+      "not_literal": true,
+      "weight": 1,
+      "ok": "Ergebnis wird zurückgegeben",
+      "fail": "Es wird nur ein fester Wert zurückgegeben"
+    },
+    {
+      "type": "forbidden",
+      "in": "haeufigstes",
+      "constructs": [
+        "constant_return",
+        "goto"
+      ],
+      "weight": 1,
+      "fatal": true,
+      "ok": "Kein fest eingetragenes Ergebnis",
+      "fail": "Funktion ohne Logik oder mit festem Rückgabewert"
+    }
+  ],
+  "solutions": {
+    "correct": [
+      "loesung-1.cpp",
+      "loesung-2.cpp"
+    ],
+    "wrong": [
+      "falsch-1.cpp"
+    ]
+  }
+}

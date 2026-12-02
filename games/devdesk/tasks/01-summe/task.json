@@ -1,0 +1,130 @@
+{
+  "id": "01-summe",
+  "title": "Monatsumsatz summieren",
+  "short": "Buchhaltung braucht die Monatssumme – der Abschluss ist erst Ende nächster Woche.",
+  "description": "Ticket von der Buchhaltung: Für den Monatsabschluss brauchen wir die Summe aller Tagesumsätze. Der Abschluss ist erst Ende nächster Woche – plan es einfach mit ein.\n\nSchreibe summe(), die alle Werte des Vektors addiert und die Summe zurückgibt.",
+  "difficulty": 1,
+  "urgency": 2,
+  "signal": "Abschluss ist erst Ende nächster Woche",
+  "start": "start.cpp",
+  "hints": [
+    "Lege vor der Schleife eine Variable an (z. B. int summe = 0;) und addiere in der Schleife jeden Wert mit += dazu.",
+    "Eine range-based for-Schleife ist am kürzesten: for (int wert : werte) { … }"
+  ],
+  "thresholds": {
+    "pass": 80,
+    "fail": 50
+  },
+  "rules": [
+    {
+      "type": "requires_function",
+      "name": "summe",
+      "params": [
+        "const std::vector<int>&"
+      ],
+      "returns": "int",
+      "weight": 1,
+      "ok": "Funktion summe(const std::vector<int>&) vorhanden",
+      "fail": "Funktion summe(const std::vector<int>&) fehlt"
+    },
+    {
+      "type": "one_of",
+      "in": "summe",
+      "weight": 2,
+      "rules": [
+        {
+          "type": "loop_count",
+          "min": 1
+        },
+        {
+          "type": "uses_any",
+          "kind": "call",
+          "any": [
+            "std::accumulate"
+          ]
+        }
+      ],
+      "ok": "Schleife über alle Werte gefunden",
+      "fail": "Schleife über die Werte fehlt"
+    },
+    {
+      "type": "loop_bound",
+      "in": "summe",
+      "skip_if_no_loops": true,
+      "fatal": true,
+      "weight": 2,
+      "ok": "Schleife läuft genau über alle Elemente",
+      "fail": "Schleifengrenze fehlerhaft"
+    },
+    {
+      "type": "one_of",
+      "in": "summe",
+      "weight": 2,
+      "rules": [
+        {
+          "type": "accumulator"
+        },
+        {
+          "type": "uses_any",
+          "kind": "call",
+          "any": [
+            "std::accumulate"
+          ]
+        }
+      ],
+      "ok": "Werte werden in einer Variable aufaddiert",
+      "fail": "Aufaddieren in einer Variable fehlt"
+    },
+    {
+      "type": "one_of",
+      "in": "summe",
+      "weight": 3,
+      "rules": [
+        {
+          "type": "returns",
+          "of": "accumulator"
+        },
+        {
+          "type": "all_of",
+          "rules": [
+            {
+              "type": "uses_any",
+              "kind": "call",
+              "any": [
+                "std::accumulate"
+              ]
+            },
+            {
+              "type": "returns",
+              "not_literal": true
+            }
+          ]
+        }
+      ],
+      "ok": "Die berechnete Summe wird zurückgegeben",
+      "fail": "Die berechnete Summe wird nicht zurückgegeben"
+    },
+    {
+      "type": "forbidden",
+      "in": "summe",
+      "constructs": [
+        "constant_return",
+        "goto"
+      ],
+      "weight": 1,
+      "fatal": true,
+      "ok": "Kein fest eingetragenes Ergebnis",
+      "fail": "Funktion ohne Logik oder mit festem Rückgabewert"
+    }
+  ],
+  "solutions": {
+    "correct": [
+      "loesung-1.cpp",
+      "loesung-2.cpp"
+    ],
+    "wrong": [
+      "falsch-1.cpp",
+      "falsch-2.cpp"
+    ]
+  }
+}

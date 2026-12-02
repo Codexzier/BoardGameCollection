@@ -1,0 +1,51 @@
+{
+  "events": [
+    {
+      "id": "kaffee-size-t",
+      "kind": "kaffee",
+      "title": "Kaffeeküche",
+      "person": "Jana (Backend)",
+      "lines": [
+        "Na, auch Koffein-Nachschub? Ich hab heute Morgen eine Stunde einen Fehler gesucht …",
+        "Rückwärts-Schleife mit std::size_t und Bedingung i >= 0. Läuft ewig, weil size_t nie negativ wird.",
+        "Seitdem nehme ich für Rückwärts-Schleifen int – oder gleich std::reverse."
+      ],
+      "tip": "Vorzeichenlose Typen (std::size_t, unsigned) werden nie negativ: 0 - 1 ergibt eine riesige Zahl."
+    },
+    {
+      "id": "kaffee-const-ref",
+      "kind": "kaffee",
+      "title": "Kaffeeküche",
+      "person": "Mehmet (Code-Review)",
+      "lines": [
+        "Ich hab gestern im Review wieder Funktionen gesehen, die einen ganzen std::vector per Wert bekommen.",
+        "Das kopiert jedes Mal alle Elemente. Wenn die Funktion nur liest: const std::vector<int>& – fertig.",
+        "Und für range-for gilt dasselbe: for (const auto& x : liste) statt for (auto x : liste)."
+      ],
+      "tip": "Nur lesen → const T& übergeben. Das spart Kopien und verhindert versehentliches Ändern."
+    },
+    {
+      "id": "meeting-prio",
+      "kind": "meeting",
+      "title": "Kurzes Meeting",
+      "person": "Sven (Teamlead)",
+      "lines": [
+        "Kurze Planänderung aus dem Vertriebs-Call:",
+        "„{task}“ wurde einem Großkunden für heute zugesagt.",
+        "Bitte zieht das vor – das hat ab jetzt höchste Dringlichkeit."
+      ],
+      "effect": { "raise_urgency": 3 }
+    },
+    {
+      "id": "chat-build",
+      "kind": "chat",
+      "title": "Team-Chat",
+      "person": "Lea (QA)",
+      "lines": [
+        "Lea: Hat noch jemand Kuchen von gestern übrig? 🙂",
+        "Tom: Leider alle. Aber im Kühlschrank steht noch Joghurt mit deinem Namen drauf.",
+        "Lea: Das ist nicht meiner. Ich glaube, der ist von 2019."
+      ]
+    }
+  ]
+}

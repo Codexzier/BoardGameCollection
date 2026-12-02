@@ -1,0 +1,114 @@
+{
+  "id": "02-umdrehen",
+  "title": "Seriennummern umdrehen",
+  "short": "Kunde wartet seit gestern: Etikettendrucker druckt Seriennummern verkehrt herum.",
+  "description": "Support-Ticket #4471: Der Kunde wartet seit gestern auf eine Lösung – sein Etikettendrucker speichert alle Seriennummern rückwärts und die Lieferung steht still. Bitte so schnell wie möglich!\n\nSchreibe umdrehen(), die den Text in umgekehrter Reihenfolge zurückgibt: \"AB-123\" → \"321-BA\".",
+  "difficulty": 1,
+  "urgency": 3,
+  "signal": "Der Kunde wartet seit gestern, die Lieferung steht still",
+  "start": "start.cpp",
+  "hints": [
+    "Zwei Wege führen zum Ziel: std::reverse aus <algorithm> oder eine Schleife, die vom letzten Zeichen rückwärts läuft.",
+    "Rückwärts-Schleife: Achte auf den Datentyp des Index. Mit std::size_t ist i >= 0 immer wahr – nimm int oder eine andere Abbruchbedingung."
+  ],
+  "thresholds": {
+    "pass": 80,
+    "fail": 50
+  },
+  "rules": [
+    {
+      "type": "requires_function",
+      "name": "umdrehen",
+      "params": [
+        "const std::string&"
+      ],
+      "returns": "std::string",
+      "weight": 1,
+      "ok": "Funktion umdrehen(const std::string&) vorhanden",
+      "fail": "Funktion umdrehen(const std::string&) fehlt"
+    },
+    {
+      "type": "one_of",
+      "in": "umdrehen",
+      "weight": 5,
+      "rules": [
+        {
+          "type": "uses_any",
+          "kind": "call",
+          "any": [
+            "std::reverse"
+          ]
+        },
+        {
+          "type": "uses_any",
+          "kind": "call",
+          "any": [
+            "rbegin",
+            "crbegin"
+          ]
+        },
+        {
+          "type": "loop_direction",
+          "direction": "down"
+        },
+        {
+          "type": "all_of",
+          "rules": [
+            {
+              "type": "uses_any",
+              "kind": "call",
+              "any": [
+                "std::swap"
+              ]
+            },
+            {
+              "type": "loop_count",
+              "min": 1
+            }
+          ]
+        }
+      ],
+      "ok": "Text wird umgedreht (std::reverse, Rückwärts-Schleife oder Tauschen)",
+      "fail": "Umdrehen fehlt (std::reverse, Rückwärts-Schleife oder Tauschen von vorne/hinten)"
+    },
+    {
+      "type": "loop_bound",
+      "in": "umdrehen",
+      "skip_if_no_loops": true,
+      "fatal": true,
+      "weight": 1,
+      "ok": "Schleifengrenze korrekt",
+      "fail": "Schleifengrenze fehlerhaft"
+    },
+    {
+      "type": "returns",
+      "in": "umdrehen",
+      "not_literal": true,
+      "weight": 1,
+      "ok": "Ergebnis wird zurückgegeben",
+      "fail": "Rückgabe des Ergebnisses fehlt"
+    },
+    {
+      "type": "forbidden",
+      "in": "umdrehen",
+      "constructs": [
+        "constant_return",
+        "goto"
+      ],
+      "weight": 1,
+      "fatal": true,
+      "ok": "Kein fest eingetragenes Ergebnis",
+      "fail": "Funktion ohne Logik oder mit festem Rückgabewert"
+    }
+  ],
+  "solutions": {
+    "correct": [
+      "loesung-1.cpp",
+      "loesung-2.cpp"
+    ],
+    "wrong": [
+      "falsch-1.cpp",
+      "falsch-2.cpp"
+    ]
+  }
+}

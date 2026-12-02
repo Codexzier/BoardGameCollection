@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevDesk – C++</title>
+<link rel="stylesheet" href="css/devdesk.css">
+</head>
+<body>
+<header id="top">
+  <div class="brand">DevDesk <span>– C++</span></div>
+  <nav class="tabs" aria-label="Ansicht">
+    <button type="button" data-view="work" class="on">Arbeitsplatz</button>
+    <button type="button" data-view="stats">Statistik</button>
+  </nav>
+  <div id="daySel" class="daysel" aria-label="Arbeitstag"></div>
+  <div id="clock" class="clock"></div>
+  <div class="spacer"></div>
+  <span id="storeKind" class="muted small"></span>
+  <button type="button" class="btn small" id="btnExport" title="Alle Versuche als JSON-Datei sichern">Export</button>
+  <button type="button" class="btn small" id="btnImport" title="Gesicherte JSON-Datei laden">Import</button>
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+</header>
+
+<main id="work">
+  <aside id="board" aria-label="Aufgaben-Board">
+    <div class="pane-head" id="boardTitle">AUFGABEN</div>
+    <div id="cards"></div>
+    <div class="board-foot">
+      <button type="button" class="btn" id="btnRestart">Arbeitstag neu starten</button>
+    </div>
+  </aside>
+
+  <section id="center" aria-label="Aufgabe und Code-Editor">
+    <div id="taskInfo"></div>
+    <div id="editor"></div>
+    <div class="toolbar">
+      <button type="button" class="btn primary" id="btnCheck" disabled title="Code prüfen (Strg+Enter)">▶ Prüfen</button>
+      <span class="kbd">Strg+Enter</span>
+      <button type="button" class="btn" id="btnHint" disabled>Hinweis</button>
+      <button type="button" class="btn" id="btnReset" disabled>Startcode zurücksetzen</button>
+      <span class="spacer"></span>
+      <span id="bytes" class="muted small"></span>
+    </div>
+  </section>
+
+  <section id="output" aria-label="Ausgabe">
+    <div class="pane-head">AUSGABE</div>
+    <div id="out" aria-live="polite"></div>
+    <div id="metrics"></div>
+  </section>
+</main>
+
+<main id="stats" hidden>
+  <div class="stats-inner">
+    <div class="stats-filter">
+      <label for="statTask">Aufgabe</label>
+      <select id="statTask"></select>
+    </div>
+    <h2>Verlauf über die Versuche</h2>
+    <div id="charts" class="charts"></div>
+    <h2>Alle Versuche</h2>
+    <div class="table-wrap"><table id="attemptTable"></table></div>
+    <p class="muted small">* Tippgeschwindigkeit wird nur aufgezeichnet und fließt in keine Bewertung ein.</p>
+    <h2>Arbeitstage</h2>
+    <div class="table-wrap"><table id="dayTable"></table></div>
+    <p class="muted small">Prioritäten: Paarvergleich der Erledigungsreihenfolge – wurde eine dringendere Aufgabe vor einer weniger dringenden erledigt? Änderungen aus Meetings zählen ab dem Zeitpunkt, an dem sie bekannt waren.</p>
+  </div>
+</main>
+
+<dialog id="dlgEvent" aria-label="Ereignis"></dialog>
+<dialog id="dlgDay" aria-label="Tagesabschluss"></dialog>
+
+<!-- Parser (tree-sitter, MIT) – erzeugt nur einen Syntaxbaum, führt keinen Spielercode aus -->
+<script src="../../assets/lib/tree-sitter/tree-sitter.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

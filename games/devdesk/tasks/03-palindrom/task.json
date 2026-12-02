@@ -1,0 +1,100 @@
+{
+  "id": "03-palindrom",
+  "title": "Palindrom-Rätsel für die Team-App",
+  "short": "Wäre schön, wenn die Team-App irgendwann ein kleines Wort-Rätsel hätte.",
+  "description": "Idee aus der Teamrunde: Es wäre schön, wenn die Team-App irgendwann ein kleines Wort-Rätsel hätte. Hat überhaupt keine Eile, nur wenn mal Luft ist.\n\nSchreibe istPalindrom(): true, wenn der Text vorwärts und rückwärts gleich ist (\"Anna\", \"Rentner\"). Groß-/Kleinschreibung soll dabei keine Rolle spielen.",
+  "difficulty": 2,
+  "urgency": 1,
+  "signal": "Wäre schön … hat überhaupt keine Eile",
+  "start": "start.cpp",
+  "hints": [
+    "Vergleiche das erste mit dem letzten Zeichen, das zweite mit dem vorletzten usw. – zwei Indizes, die aufeinander zulaufen.",
+    "Groß-/Kleinschreibung angleichen: std::tolower(static_cast<unsigned char>(c)) aus <cctype>."
+  ],
+  "thresholds": {
+    "pass": 80,
+    "fail": 50
+  },
+  "rules": [
+    {
+      "type": "requires_function",
+      "name": "istPalindrom",
+      "params": [
+        "const std::string&"
+      ],
+      "returns": "bool",
+      "weight": 1,
+      "ok": "Funktion istPalindrom(const std::string&) vorhanden",
+      "fail": "Funktion istPalindrom(const std::string&) fehlt"
+    },
+    {
+      "type": "one_of",
+      "in": "istPalindrom",
+      "weight": 4,
+      "rules": [
+        {
+          "type": "compare_elements"
+        },
+        {
+          "type": "uses_any",
+          "kind": "call",
+          "any": [
+            "std::equal"
+          ]
+        },
+        {
+          "type": "uses_any",
+          "kind": "call",
+          "any": [
+            "rbegin",
+            "crbegin",
+            "std::reverse"
+          ]
+        }
+      ],
+      "ok": "Vergleich von vorne und hinten gefunden",
+      "fail": "Vergleich von vorne und hinten fehlt"
+    },
+    {
+      "type": "uses_any",
+      "in": "istPalindrom",
+      "kind": "any",
+      "any": [
+        "std::tolower",
+        "std::toupper"
+      ],
+      "weight": 3,
+      "ok": "Groß-/Kleinschreibung wird angeglichen",
+      "fail": "Groß-/Kleinschreibung wird nicht angeglichen (\"Anna\" wäre kein Palindrom)"
+    },
+    {
+      "type": "loop_bound",
+      "in": "istPalindrom",
+      "skip_if_no_loops": true,
+      "weight": 1,
+      "ok": "Schleifengrenzen in Ordnung",
+      "fail": "Schleifengrenze fragwürdig"
+    },
+    {
+      "type": "forbidden",
+      "in": "istPalindrom",
+      "constructs": [
+        "constant_return",
+        "goto"
+      ],
+      "weight": 1,
+      "fatal": true,
+      "ok": "Kein fest eingetragenes Ergebnis",
+      "fail": "Funktion ohne Logik oder mit festem Rückgabewert"
+    }
+  ],
+  "solutions": {
+    "correct": [
+      "loesung-1.cpp",
+      "loesung-2.cpp"
+    ],
+    "wrong": [
+      "falsch-1.cpp"
+    ]
+  }
+}

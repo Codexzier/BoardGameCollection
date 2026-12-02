@@ -1,0 +1,88 @@
+{
+  "id": "07-sortieren",
+  "title": "Mitarbeiterliste sortieren",
+  "short": "Für die Sprint-Demo am Freitag soll die Mitarbeiterliste sortiert erscheinen.",
+  "description": "Für die Sprint-Demo am Freitag soll die Mitarbeiterliste ordentlich sortiert angezeigt werden. Normale Priorität – bis Donnerstagabend reicht.\n\nSchreibe sortieren(): zuerst nach Abteilung (A–Z), innerhalb einer Abteilung nach Name (A–Z). Verwende std::sort mit einem Lambda als Vergleich.",
+  "difficulty": 4,
+  "urgency": 2,
+  "signal": "Sprint-Demo am Freitag, bis Donnerstagabend reicht",
+  "start": "start.cpp",
+  "hints": [
+    "std::sort(liste.begin(), liste.end(), [](const Mitarbeiter& a, const Mitarbeiter& b) { … });",
+    "Im Lambda: Sind die Abteilungen verschieden, entscheidet die Abteilung, sonst der Name. Kurz geht es mit std::tie(a.abteilung, a.name) < std::tie(b.abteilung, b.name)."
+  ],
+  "thresholds": {
+    "pass": 80,
+    "fail": 50
+  },
+  "rules": [
+    {
+      "type": "requires_function",
+      "name": "sortieren",
+      "params": [
+        "std::vector<Mitarbeiter>&"
+      ],
+      "weight": 1,
+      "ok": "Funktion sortieren(std::vector<Mitarbeiter>&) vorhanden",
+      "fail": "Funktion sortieren(std::vector<Mitarbeiter>&) fehlt"
+    },
+    {
+      "type": "uses_any",
+      "in": "sortieren",
+      "kind": "call",
+      "any": [
+        "std::sort",
+        "std::stable_sort"
+      ],
+      "weight": 3,
+      "ok": "std::sort wird verwendet",
+      "fail": "std::sort wird nicht verwendet"
+    },
+    {
+      "type": "contains",
+      "in": "sortieren",
+      "node": "lambda_expression",
+      "argument_of": [
+        "std::sort",
+        "std::stable_sort"
+      ],
+      "weight": 2,
+      "ok": "Vergleich als Lambda übergeben",
+      "fail": "Kein Lambda als Vergleich an std::sort übergeben"
+    },
+    {
+      "type": "multi_field_compare",
+      "in": "sortieren",
+      "argument_of": [
+        "std::sort",
+        "std::stable_sort"
+      ],
+      "min": 2,
+      "weight": 3,
+      "ok": "Vergleich über mindestens zwei Felder",
+      "fail": "Vergleich berücksichtigt weniger als zwei Felder"
+    },
+    {
+      "type": "contains",
+      "in": "sortieren",
+      "node": "binary_expression",
+      "inside": "lambda_expression",
+      "condition_ops": [
+        "<",
+        ">"
+      ],
+      "weight": 1,
+      "ok": "Vergleich mit < bzw. > (strenge Ordnung)",
+      "fail": "Im Lambda fehlt ein Vergleich mit < oder >"
+    }
+  ],
+  "solutions": {
+    "correct": [
+      "loesung-1.cpp",
+      "loesung-2.cpp"
+    ],
+    "wrong": [
+      "falsch-1.cpp"
+    ]
+  }
+}

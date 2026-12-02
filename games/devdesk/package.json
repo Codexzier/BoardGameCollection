@@ -1,0 +1,6 @@
+{
+  "name": "devdesk",
+  "private": true,
+  "type": "module",
+  "description": "Nur damit Node die .js-Module dieses Ordners als ES-Module behandelt (automatischer Test). Kein Build, keine Abhängigkeiten."
+}
