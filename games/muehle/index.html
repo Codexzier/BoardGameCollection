@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mühle</title>
+<link rel="stylesheet" href="../common.css">
+<style>
+  body {
+    display: flex; flex-direction: column;
+    background:
+      radial-gradient(ellipse at 50% 35%, rgba(255, 214, 150, .16), transparent 65%),
+      radial-gradient(ellipse at 50% 50%, #4a2f1d 0%, #2c1b10 70%, #1c110a 100%);
+    color: #f3e6d0;
+  }
+  .toolbar { color: var(--ui-text); }
+  .toast { bottom: 62px; }
+  #soundBtn { padding: 6px 9px; }
+  #soundBtn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  #soundBtn[aria-pressed="false"] .on, #soundBtn[aria-pressed="true"] .off { display: none; }
+  /* eigene Leiste: im Querformat links, im Hochformat unten */
+  .table[data-bottom="1"] .p1, .table[data-bottom="2"] .p2 { order: 0; }
+  .table[data-bottom="1"] .p2, .table[data-bottom="2"] .p1 { order: 2; }
+  .board-wrap { order: 1; }
+  .toolbar label.chk { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--ui-text); cursor: pointer; }
+  .seg button:disabled { opacity: .5; cursor: default; }
+
+  .table { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(150px, 190px) minmax(0, 1fr) minmax(150px, 190px); gap: 14px; padding: 12px 16px 6px; align-items: center; }
+  .board-wrap { position: relative; height: 100%; min-height: 0; display: grid; place-items: center; }
+  #board { width: 100%; height: 100%; max-height: 100%; display: block; touch-action: manipulation; overflow: visible; }
+
+  .side {
+    display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 10px; border-radius: 14px;
+    background: rgba(255, 240, 215, .07); border: 1px solid rgba(255, 230, 190, .16); transition: background .2s, box-shadow .2s, border-color .2s;
+  }
+  .side.turn { background: rgba(255, 228, 170, .17); border-color: rgba(255, 220, 150, .6); box-shadow: 0 0 0 1px rgba(255, 220, 150, .25), 0 8px 24px rgba(0, 0, 0, .25); }
+  .side .who { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; }
+  .side .dot { width: 18px; height: 18px; border-radius: 50%; box-shadow: 0 1px 3px rgba(0,0,0,.5); }
+  .side .dot.w { background: radial-gradient(circle at 35% 30%, #fffdf6, #e6d9bd 55%, #a8987a); }
+  .side .dot.b { background: radial-gradient(circle at 35% 30%, #777b82, #2b2e33 50%, #0b0c0e); }
+  .side .role { font-size: 12px; opacity: .7; min-height: 15px; text-align: center; }
+  .side .hand { display: grid; grid-template-columns: repeat(3, 26px); gap: 5px; min-height: 92px; align-content: start; }
+  .side .hand i { width: 26px; height: 26px; border-radius: 50%; box-shadow: 0 2px 3px rgba(0,0,0,.45); transition: opacity .25s, transform .25s; }
+  .side .hand i.used { opacity: .12; transform: scale(.8); box-shadow: none; }
+  .side .nums { font-size: 12.5px; line-height: 1.55; text-align: center; opacity: .9; }
+  .side .nums b { font-variant-numeric: tabular-nums; }
+  .side .ph { font-size: 12px; padding: 2px 8px; border-radius: 20px; background: rgba(255,255,255,.1); }
+  .side.turn .ph { background: #f3cf7a; color: #3a240f; font-weight: 700; }
+
+  .status { padding: 4px 14px 12px; text-align: center; font-size: 15px; min-height: 40px; text-shadow: 0 1px 2px rgba(0,0,0,.5); }
+  .status b { color: #ffd98a; }
+  .status .think::after { content: ""; display: inline-block; width: 1.2em; text-align: left; animation: dots 1.2s steps(4) infinite; }
+  @keyframes dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
+
+  /* Brett & Steine (SVG) */
+  .pt { fill: #3b2412; }
+  .hit { fill: transparent; cursor: pointer; }
+  .hit.off { cursor: default; }
+  .stone { transition: transform .35s cubic-bezier(.3, .7, .3, 1), opacity .3s; cursor: pointer; }
+  .stone.new { animation: drop .32s ease-out; }
+  .stone.gone { opacity: 0; transition: opacity .35s, transform .35s; }
+  @keyframes drop { from { opacity: 0; scale: 1.35; } }
+  .stone .sel { fill: none; stroke: #ffd166; stroke-width: 6; opacity: 0; }
+  .stone.selected .sel { opacity: 1; }
+  .stone.movable .sel { opacity: .55; stroke: #fff2c4; stroke-width: 3; stroke-dasharray: 8 7; }
+  .stone.selected.movable .sel { opacity: 1; stroke: #ffd166; stroke-width: 6; stroke-dasharray: none; }
+  .stone.takeable .sel { opacity: 1; stroke: #ff5a4f; stroke-width: 5; animation: pulse 1s ease-in-out infinite; }
+  .stone.hinted .sel { opacity: 1; stroke: #6fd3ff; stroke-width: 6; }
+  .stone.inmill .glint { opacity: 1; }
+  .glint { opacity: 0; fill: none; stroke: #ffe39a; stroke-width: 3; transition: opacity .3s; }
+  @keyframes pulse { 50% { opacity: .35; } }
+  .target { fill: #9be37a; opacity: .85; pointer-events: none; animation: tpulse 1.1s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .target.hint { fill: #6fd3ff; }
+  @keyframes tpulse { 50% { transform: scale(.7); opacity: .55; } }
+  .last-from { fill: none; stroke: rgba(255, 236, 190, .5); stroke-width: 3; stroke-dasharray: 5 5; pointer-events: none; }
+  .mill-line { stroke: #ffd98a; stroke-width: 14; stroke-linecap: round; opacity: 0; pointer-events: none; filter: drop-shadow(0 0 8px #ffbf47); }
+  .mill-line.show { animation: mill 1.4s ease-out; }
+  @keyframes mill { 15% { opacity: .9; } 100% { opacity: 0; } }
+
+  .panel h2 .big { font-size: 34px; display: block; margin-bottom: 4px; }
+  .rules h3 { margin: 12px 0 4px; font-size: 15px; }
+  .panel .stats { display: flex; gap: 10px; justify-content: center; margin: 10px 0 4px; }
+  .panel .stats div { text-align: center; padding: 6px 12px; border-radius: 10px; background: rgba(24,34,46,.06); font-size: 12px; color: #4b5866; }
+  .panel .stats b { display: block; font-size: 20px; color: #18222e; }
+
+  /* Hochformat: Spielerleisten über und unter dem Brett */
+  @media (max-aspect-ratio: 1/1), (max-width: 620px) {
+    .table { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: 8px; padding: 8px 10px 4px; }
+    .side { flex-direction: row; flex-wrap: wrap; justify-content: center; padding: 6px 10px; gap: 6px 12px; }
+    .side .role { display: none; }
+    .side .hand { grid-template-columns: repeat(9, 18px); gap: 3px; min-height: 0; }
+    .side .hand i { width: 18px; height: 18px; }
+    .side .nums { display: flex; gap: 10px; }
+    .side .nums br { display: none; }
+    .table[data-bottom="1"] .p1, .table[data-bottom="2"] .p2 { order: 2; }
+    .table[data-bottom="1"] .p2, .table[data-bottom="2"] .p1 { order: 0; }
+    .status { font-size: 14px; padding-bottom: 8px; min-height: 34px; }
+  }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <button class="btn primary" id="newBtn">Neues Spiel</button>
+    <div class="seg" id="modeSeg" role="group" aria-label="Spielmodus">
+      <button data-mode="cpu" class="on">Gegen Computer</button>
+      <button data-mode="pvp">2 Spieler</button>
+    </div>
+    <select class="btn" id="levelSel" title="Spielstärke des Computers">
+      <option value="leicht">Leicht</option>
+      <option value="mittel" selected>Mittel</option>
+      <option value="schwer">Schwer</option>
+    </select>
+    <select class="btn" id="colorSel" title="Deine Farbe (Weiß beginnt)">
+      <option value="1" selected>Du: Weiß</option>
+      <option value="2">Du: Schwarz</option>
+    </select>
+    <label class="chk" title="Mit nur noch drei Steinen darf man auf jedes freie Feld springen"><input type="checkbox" id="flyChk" checked> Springen</label>
+    <span class="spacer"></span>
+    <button class="btn" id="hintBtn" title="Zugvorschlag anzeigen">Tipp</button>
+    <button class="btn" id="undoBtn" title="Letzten Zug zurücknehmen">Rückgängig</button>
+    <button class="btn" id="soundBtn" title="Ton an/aus" aria-label="Ton" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+    <button class="btn" id="rulesBtn">Regeln</button>
+  </div>
+
+  <main class="table">
+    <aside class="side p1" id="side1">
+      <div class="who"><span class="dot w"></span><span class="name">Weiß</span></div>
+      <div class="role"></div>
+      <span class="ph"></span>
+      <div class="hand"></div>
+      <div class="nums"></div>
+    </aside>
+    <div class="board-wrap"><svg id="board" viewBox="-62 -62 724 724" aria-label="Mühlebrett"></svg></div>
+    <aside class="side p2" id="side2">
+      <div class="who"><span class="dot b"></span><span class="name">Schwarz</span></div>
+      <div class="role"></div>
+      <span class="ph"></span>
+      <div class="hand"></div>
+      <div class="nums"></div>
+    </aside>
+  </main>
+  <div class="status" id="status" aria-live="polite"></div>
+  <div class="toast" id="toast"></div>
+
+  <div class="overlay" id="endDlg" hidden>
+    <div class="panel" role="dialog" aria-labelledby="endTitle">
+      <h2 id="endTitle"></h2>
+      <p id="endText"></p>
+      <div class="stats" id="endStats"></div>
+      <div class="actions">
+        <button class="btn" id="endView">Brett ansehen</button>
+        <button class="btn primary" id="endAgain">Nochmal spielen</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="rulesDlg" hidden>
+    <div class="panel rules" role="dialog" aria-labelledby="rulesTitle">
+      <h2 id="rulesTitle">Regeln</h2>
+      <p>Jeder Spieler hat <b>9 Steine</b>. Weiß beginnt. Wer drei eigene Steine in eine Linie bringt, hat eine <b>Mühle</b> und darf einen gegnerischen Stein vom Brett nehmen.</p>
+      <h3>1. Setzen</h3>
+      <p>Abwechselnd wird je ein Stein auf einen freien Punkt gesetzt, bis alle Steine auf dem Brett sind.</p>
+      <h3>2. Ziehen</h3>
+      <p>Danach zieht man einen eigenen Stein entlang einer Linie auf einen <b>freien Nachbarpunkt</b>. Eine Mühle darf geöffnet und später wieder geschlossen werden.</p>
+      <h3>3. Springen</h3>
+      <p>Wer nur noch <b>drei Steine</b> hat, darf auf jeden freien Punkt springen (abschaltbar über „Springen“).</p>
+      <h3>Schlagen</h3>
+      <p>Steine in einer geschlossenen Mühle sind geschützt – außer alle gegnerischen Steine stehen in Mühlen.</p>
+      <h3>Spielende</h3>
+      <ul>
+        <li>Verloren hat, wer nur noch zwei Steine hat oder nicht mehr ziehen kann.</li>
+        <li>Unentschieden bei dreimaliger Stellungswiederholung, nach 50 Zügen ohne Mühle oder wenn beide nur noch drei Steine haben und 10 Züge lang keine Mühle fällt.</li>
+      </ul>
+      <p><b>Bedienung:</b> Punkt antippen zum Setzen. Zum Ziehen erst den eigenen Stein, dann das Ziel antippen. Nach einer Mühle einen rot markierten Stein antippen.</p>
+      <div class="actions"><button class="btn primary" id="rulesClose">Los geht's</button></div>
+    </div>
+  </div>
+
+  <script src="logic.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

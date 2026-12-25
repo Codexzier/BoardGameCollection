@@ -6,6 +6,7 @@
     domino: `<svg viewBox="0 0 48 48"><rect x="13" y="3" width="22" height="42" rx="5" fill="#f4f6fb" stroke="#25303c" stroke-width="2.5"/><path d="M17 24h14" stroke="#9aa3b2" stroke-width="2.5" stroke-linecap="round"/><g fill="#25303c"><circle cx="24" cy="13" r="3"/><circle cx="19" cy="30" r="2.6"/><circle cx="29" cy="30" r="2.6"/><circle cx="19" cy="38" r="2.6"/><circle cx="29" cy="38" r="2.6"/></g></svg>`,
     mahjong: `<svg viewBox="0 0 48 48"><rect x="12" y="7" width="26" height="36" rx="5" fill="#b9874a"/><rect x="9" y="4" width="26" height="36" rx="5" fill="#fbf6ea" stroke="#d8c9a6" stroke-width="2"/><text x="22" y="30.5" text-anchor="middle" font-size="19" font-weight="700" fill="#c8302c" font-family="serif">中</text></svg>`,
     romme: `<svg viewBox="0 0 48 48"><rect x="6" y="9" width="22" height="31" rx="3.5" fill="#fff" stroke="#25303c" stroke-width="2" transform="rotate(-12 17 24)"/><rect x="19" y="7" width="22" height="31" rx="3.5" fill="#fff" stroke="#25303c" stroke-width="2" transform="rotate(10 30 22)"/><path d="M31 17c-3-4-8-1-5 3l5 5 5-5c3-4-2-7-5-3z" fill="#e0393e" transform="rotate(10 30 22)"/></svg>`,
+    muehle: `<svg viewBox="0 0 48 48"><rect x="3" y="3" width="42" height="42" rx="7" fill="#d9a86a" stroke="#7a4a22" stroke-width="2"/><g fill="none" stroke="#3b2412" stroke-width="2"><rect x="9" y="9" width="30" height="30"/><rect x="15" y="15" width="18" height="18"/><rect x="20.5" y="20.5" width="7" height="7"/><path d="M24 9v11.5M24 27.5V39M9 24h11.5M27.5 24H39"/></g><g stroke-width="1.2"><circle cx="9" cy="9" r="4.3" fill="#f6eedb" stroke="#8d7a58"/><circle cx="24" cy="9" r="4.3" fill="#f6eedb" stroke="#8d7a58"/><circle cx="39" cy="9" r="4.3" fill="#f6eedb" stroke="#8d7a58"/><circle cx="33" cy="33" r="4.3" fill="#26292e" stroke="#000"/><circle cx="15" cy="24" r="4.3" fill="#26292e" stroke="#000"/></g></svg>`,
     duck: `<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="#ffffff" stroke="#e0393e" stroke-width="3"/><circle cx="24" cy="24" r="12" fill="none" stroke="#e0393e" stroke-width="3"/><path d="M15 31c0-6 4-9 8-9 0-5 3-8 7-8 3 0 5 2 5 4l4 1-4 2c0 3-2 4-3 5 4 1 4 9-5 9H19c-3 0-4-2-4-4z" fill="#ffcc33" stroke="#9a6b10" stroke-width="1.6"/><circle cx="31" cy="18" r="1.4" fill="#25303c"/></svg>`,
     aquarium: `<svg viewBox="0 0 48 48"><rect x="4" y="8" width="40" height="32" rx="7" fill="#7fd0ee"/><path d="M4 33c6-3 10 2 16-1s10 2 16-1 8 1 8 1v1a7 7 0 0 1-7 7H11a7 7 0 0 1-7-7z" fill="#f2dfa7"/><path d="M14 22c4-5 12-5 16 0-4 5-12 5-16 0z" fill="#3a8ee6"/><path d="M30 22l6-5v10z" fill="#3a8ee6"/><circle cx="18.5" cy="21" r="1.4" fill="#fff"/><circle cx="36" cy="13" r="2" fill="none" stroke="#fff" stroke-width="1.4"/></svg>`,
     racing: `<svg viewBox="0 0 48 48"><rect x="4" y="6" width="40" height="36" rx="8" fill="#5bbf5f"/><path d="M14 42V20a10 10 0 0 1 20 0v22" fill="none" stroke="#8a96a3" stroke-width="8"/><rect x="20" y="20" width="9" height="16" rx="3" fill="#e0393e"/><rect x="21.5" y="23" width="6" height="3" rx="1" fill="#fff"/><g fill="#25303c"><rect x="6" y="8" width="5" height="5"/><rect x="16" y="8" width="5" height="5"/><rect x="11" y="13" width="5" height="5"/></g></svg>`,
@@ -25,6 +26,7 @@
     { id: 'domino',   name: 'Domino',      desc: 'Klassisches Anlege-Domino', url: 'games/domino/index.html',   w: 1040, h: 720, group: 'games' },
     { id: 'mahjong',  name: 'Mahjong',     desc: 'Solitaire mit Zeit & Rückgängig', url: 'games/mahjong/index.html', w: 1080, h: 760, group: 'games' },
     { id: 'romme',    name: 'Rommé',       desc: 'Kartenspiel gegen 1–3 NPCs', url: 'games/romme/index.html',    w: 1160, h: 800, group: 'games' },
+    { id: 'muehle',   name: 'Mühle',       desc: 'Brettspiel gegen Computer oder zu zweit', url: 'games/muehle/index.html', w: 1040, h: 780, group: 'games' },
     { id: 'duck',     name: 'Entenjagd',   desc: 'Schießbude – 2 Minuten', url: 'games/entenjagd/index.html', w: 1060, h: 660, group: 'games' },
     { id: 'aquarium', name: 'Aquarium',    desc: 'Fressen & gefressen werden', url: 'games/aquarium/index.html', w: 1100, h: 720, group: 'games' },
     { id: 'racing',   name: 'Rennen',      desc: '3 Runden gegen einen NPC', url: 'games/rennen/index.html',   w: 1180, h: 760, group: 'games' },
@@ -108,10 +110,13 @@
     wrap.append(head, items);
     startList.appendChild(wrap);
   }
-  /* OS Design: Normal / Cyberpunk */
+  /* OS Design: Normal / Cyberpunk / Retro 3.11 / Retro Classic / Atomdiesel */
   const THEMES = [
     { id: 'normal', name: 'Normal', desc: 'Helles Glas, Taskleiste links', sw: 'linear-gradient(135deg,#dfe9f5,#9fb8d6)' },
     { id: 'cyberpunk', name: 'Cyberpunk', desc: 'Neon-Rot, Mint, dunkles Violett', sw: 'linear-gradient(135deg,#ff4f5a 0 45%,#3ff2a5 45% 60%,#2a1834 60%)' },
+    { id: 'retro311', name: 'Retro 3.11', desc: 'Grau, Navy, 16-Bit – im Stil von Windows 3.11', sw: 'linear-gradient(180deg,#000080 0 30%,#c0c0c0 30% 70%,#008080 70%)' },
+    { id: 'retromac', name: 'Retro Classic', desc: 'Schwarz-Weiß, Nadelstreifen – im Stil der Macs der 90er', sw: 'repeating-linear-gradient(180deg,#fff 0 2px,#777 2px 3px)' },
+    { id: 'atomdiesel', name: 'Atomdiesel', desc: 'Atompunk & Dieselpunk: Messing, Röhrenuhr, 3D-Reaktor', sw: 'radial-gradient(circle at 50% 45%,#7ff0e0 0 12%,#c9a15a 13% 34%,#2b2f2e 35%)' },
   ];
   const themeItems = [];
   {
@@ -145,14 +150,22 @@
     wrap.append(head, items);
     startList.appendChild(wrap);
   }
+  let bg3d = null; // 3D-Hintergrund des Atomdiesel-Designs (wird nur bei Bedarf geladen)
   function setTheme(id) {
+    if (!THEMES.some(t => t.id === id)) id = 'normal';
     document.documentElement.dataset.os = id;
     try { localStorage.setItem('os.theme', id); } catch (_) {}
     themeItems.forEach(b => b.setAttribute('aria-checked', String(b.dataset.theme === id)));
-    // Desktopfläche ändert sich (Leiste oben statt links) → Fenster neu einpassen
+    if (id === 'atomdiesel') {
+      import('./atom3d.js').then(m => {
+        bg3d = m;
+        if (document.documentElement.dataset.os === 'atomdiesel') m.start();
+      }).catch(() => { /* ohne WebGL bleibt der Farbverlauf als Hintergrund */ });
+    } else if (bg3d) bg3d.stop();
+    // Desktopfläche ändert sich (Leiste oben/unten statt links) → Fenster neu einpassen
     requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
   }
-  setTheme(document.documentElement.dataset.os === 'cyberpunk' ? 'cyberpunk' : 'normal');
+  setTheme(document.documentElement.dataset.os);
 
   APPS.filter(a => !a.group).forEach(a => startList.appendChild(menuItem(a)));
 
@@ -400,7 +413,7 @@
 
   /* ---------- Uhr ---------- */
   const clockT = $('#clock .time'), clockD = $('#clock .date');
-  const cpDate = $('#cpDate'), cpTime = $('#cpTime');
+  const cpDate = $('#cpDate'), cpTime = $('#cpTime'), nixie = $('#adNixie');
   const p2 = (n) => String(n).padStart(2, '0');
   function tick() {
     const d = new Date();
@@ -408,6 +421,12 @@
     clockD.textContent = d.toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' });
     cpDate.textContent = `${d.getFullYear()}/${p2(d.getMonth() + 1)}/${p2(d.getDate())}`;
     cpTime.textContent = `${p2(d.getHours())}.${p2(d.getMinutes())}:${p2(d.getSeconds())}`;
+    // Röhrenuhr (Atomdiesel): jede Ziffer in einer eigenen Röhre
+    if (document.documentElement.dataset.os === 'atomdiesel') {
+      const s = `${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`;
+      if (nixie.childElementCount !== s.length) nixie.replaceChildren(...[...s].map(() => document.createElement('span')));
+      [...s].forEach((c, i) => { const el = nixie.children[i]; el.textContent = c; el.className = c === ':' ? 'sep' : ''; });
+    }
   }
   tick();
   setInterval(tick, 1000);
