@@ -1,7 +1,7 @@
 # BoardGameCollection
 
 Verschiedene Spiele, die über GitHub Pages öffentlich spielbar sind. Die Startseite sieht aus wie ein kleines Betriebssystem:
-links eine Taskleiste mit allen laufenden Anwendungen, Fenster mit Glas-Effekt, die man verschieben, in der Größe ändern,
+eine Taskleiste mit Start-Knopf und allen laufenden Anwendungen (je nach OS Design oben oder unten), Fenster mit Glas-Effekt, die man verschieben, in der Größe ändern,
 minimieren und maximieren kann.
 
 ## Spiele
@@ -30,14 +30,14 @@ minimieren und maximieren kann.
 Startmenü: **Spielesammlung** (alle Spiele, DevDesk nur hier – ohne Desktop-Icon), **Anwendungen** (SketchPainter, Diktiergerät, LoopStudio), **OS Design**, **Über**.
 
 **OS Design** (Start → OS Design, wird im Browser gespeichert):
-- **Normal** – helles Glas, Taskleiste links, Foto als Hintergrund.
+- **Normal** – helles Glas, schwebende Taskleiste unten, Foto als Hintergrund.
 - **Cyberpunk** – dunkles Violett-Schwarz als Verlauf statt Foto, Neon-Rot und Mint, Monospace-Schrift, obere Leiste mit schrägen Segmenten (Start, Programme, Datum, aktives Programm, Uhrzeit), Fenster mit Terminal-Prompt im Titel und roter Statuszeile. Im Hochformat bleibt die Leiste unten.
-- **Retro 3.11** – im Stil von Windows 3.11: petrolfarbener Desktop, die Taskleiste ist ein angedocktes „Programm-Manager“-Fenster mit Menüzeile und Programmsymbolen, Fenster mit grauem 3D-Rahmen, navyblauer Titelleiste, Systemmenü-Feld links und Pfeil-Schaltflächen rechts. Im Hochformat graue Leiste unten.
+- **Retro 3.11** – im Stil von Windows 3.11: petrolfarbener Desktop, die Taskleiste ist ein oben angedocktes „Programm-Manager“-Fenster (Titelleiste, Menüzeile mit Start, laufenden Programmen und Uhr), Fenster mit grauem 3D-Rahmen, navyblauer Titelleiste, Systemmenü-Feld links und Pfeil-Schaltflächen rechts.
 - **Retro Classic** – im Stil der Macs der 1990er: Menüleiste oben (⌘-Menü statt Logo, aktives Programm, Ablage, Bearbeiten …, Uhr), gerastertes Blau als Hintergrund, Symbole rechts mit weißen Namensschildern, Fenster in Schwarz-Weiß mit Nadelstreifen-Titelleiste und Schließfeld links.
 - **Atomdiesel** – eigenes Design aus Atompunk und Dieselpunk: animierter **3D-Hintergrund** (Three.js) mit Art-déco-Skyline in der Dämmerung, Reaktorturm mit schwebendem Atom und kreisenden Elektronen, Zahnrädern, Suchscheinwerfern und einem Zeppelin. Steuerpult unten mit rotem Start-Knopf, Messing-Tasten, Strahlungsanzeige und Röhrenuhr (Nixie); Fenster aus Messing und Stahl mit Nieten, Desktop-Symbole in Bullaugen. Der 3D-Hintergrund wird nur in diesem Design geladen, läuft gedrosselt und pausiert, wenn der Tab verborgen ist oder ein Fenster die Seite füllt; bei „Bewegung reduzieren“ bleibt er als Standbild stehen.
 
 **Fenster:** Minimieren, Maximieren, **Auf Webseite füllen** (das Programm deckt die ganze Seite inkl. Taskleiste ab; die Lasche oben in der Mitte oder Esc beendet den Modus) und Schließen.
-Im Hochformat (Smartphone) liegt die Taskleiste unten und zeigt laufende Programme nur als Icon.
+Auf schmalen Bildschirmen und im Hochformat zeigt die Taskleiste laufende Programme nur als Icon.
 
 ### Aquarium – Spielprinzip
 
