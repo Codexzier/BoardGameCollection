@@ -112,8 +112,8 @@
   }
   /* OS Design: Normal / Cyberpunk / Retro 3.11 / Retro Classic / Atomdiesel */
   const THEMES = [
-    { id: 'normal', name: 'Normal', desc: 'Helles Glas, Taskleiste links', sw: 'linear-gradient(135deg,#dfe9f5,#9fb8d6)' },
-    { id: 'cyberpunk', name: 'Cyberpunk', desc: 'Neon-Rot, Mint, dunkles Violett', sw: 'linear-gradient(135deg,#ff4f5a 0 45%,#3ff2a5 45% 60%,#2a1834 60%)' },
+    { id: 'normal', name: 'Normal', desc: 'Helles Glas, Taskleiste unten', sw: 'linear-gradient(135deg,#dfe9f5,#9fb8d6)' },
+    { id: 'cyberpunk', name: 'Cyberpunk', desc: 'Neon-Rot, Mint, Leiste oben', sw: 'linear-gradient(135deg,#ff4f5a 0 45%,#3ff2a5 45% 60%,#2a1834 60%)' },
     { id: 'retro311', name: 'Retro 3.11', desc: 'Grau, Navy, 16-Bit – im Stil von Windows 3.11', sw: 'linear-gradient(180deg,#000080 0 30%,#c0c0c0 30% 70%,#008080 70%)' },
     { id: 'retromac', name: 'Retro Classic', desc: 'Schwarz-Weiß, Nadelstreifen – im Stil der Macs der 90er', sw: 'repeating-linear-gradient(180deg,#fff 0 2px,#777 2px 3px)' },
     { id: 'atomdiesel', name: 'Atomdiesel', desc: 'Atompunk & Dieselpunk: Messing, Röhrenuhr, 3D-Reaktor', sw: 'radial-gradient(circle at 50% 45%,#7ff0e0 0 12%,#c9a15a 13% 34%,#2b2f2e 35%)' },
