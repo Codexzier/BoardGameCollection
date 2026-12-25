@@ -481,3 +481,431 @@ html[data-os="cyberpunk"] .fill-exit { border-radius: 0 0 4px 14px; border-color
   html[data-os="cyberpunk"] .clock .time { color: var(--cp-red2); }
   html[data-os="cyberpunk"] .start-menu { border-radius: 4px 18px 4px 4px; }
 }
+
+/* Zierelemente einzelner Designs – standardmäßig aus */
+.w31-title, .w31-menu, .mac-menus, .ad-gauge, .ad-nixie { display: none; }
+#bg3d { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; z-index: 0; pointer-events: none; }
+
+/* ================================================================
+   OS Design: Retro 3.11 (16-Bit-Optik: Grau, Navy, Petrol)
+   ================================================================ */
+html[data-os="retro311"] {
+  --w-face: #c0c0c0; --w-shadow: #808080; --w-navy: #000080;
+  --text: #000; --text-dim: #404040; --accent: #000080; --radius: 0;
+  --w-font: "MS Sans Serif", "Microsoft Sans Serif", "Pixelated MS Sans Serif", Arial, Helvetica, sans-serif;
+  font-family: var(--w-font);
+}
+html[data-os="retro311"] body { background: #008080; -webkit-font-smoothing: none; }
+html[data-os="retro311"] .glass { background: #fff; border: 1px solid #000; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+/* Taskleiste als angedocktes „Programm-Manager“-Fenster */
+html[data-os="retro311"] .taskbar {
+  border-radius: 0; padding: 1px; gap: 0; background: #fff;
+  border: 3px solid var(--w-face); box-shadow: 0 0 0 1px #000, inset 0 0 0 1px #000;
+}
+@media (orientation: landscape) {
+  html[data-os="retro311"] .taskbar {
+    display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto minmax(0, 1fr) auto;
+    grid-template-areas: "title title" "start menu" "tasks tasks" "tray tray";
+  }
+  html[data-os="retro311"] .w31-title { grid-area: title; display: flex; align-items: stretch; height: 20px; background: var(--w-navy); color: #fff; font-weight: 700; font-size: 13px; border-bottom: 1px solid #000; }
+  html[data-os="retro311"] .w31-title span { flex: 1; display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden; }
+  html[data-os="retro311"] .w31-title i { width: 20px; flex: none; background: var(--w-face); display: grid; place-items: center; box-shadow: inset 1px 1px #fff, inset -1px -1px var(--w-shadow); }
+  html[data-os="retro311"] .w31-title i:first-child { border-right: 1px solid #000; }
+  html[data-os="retro311"] .w31-title i:first-child::before { content: ""; width: 11px; height: 3px; background: #fff; outline: 1px solid var(--w-shadow); }
+  html[data-os="retro311"] .w31-title i:last-child { border-left: 1px solid #000; }
+  html[data-os="retro311"] .w31-title i:last-child::before { content: ""; border: 5px solid transparent; border-top: 0; border-bottom: 5px solid #000; }
+  html[data-os="retro311"] .start-btn { grid-area: start; }
+  html[data-os="retro311"] .w31-menu { grid-area: menu; display: flex; align-items: center; border-bottom: 1px solid #000; font-size: 13px; overflow: hidden; }
+  html[data-os="retro311"] .w31-menu span { padding: 2px 6px; white-space: nowrap; }
+  html[data-os="retro311"] .w31-menu span::first-letter, html[data-os="retro311"] .start-btn span::first-letter { text-decoration: underline; }
+  html[data-os="retro311"] .tasks {
+    grid-area: tasks; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start;
+    gap: 8px 2px; padding: 10px 4px; overflow-y: auto;
+  }
+  html[data-os="retro311"] .tasks:empty::after { grid-column: 1 / -1; color: #404040; }
+  html[data-os="retro311"] .task { flex-direction: column; gap: 4px; padding: 2px; text-align: center; font-size: 12px; }
+  html[data-os="retro311"] .task .t-icon { width: 32px; height: 32px; }
+  html[data-os="retro311"] .task .t-name { white-space: normal; padding: 0 2px; line-height: 1.25; max-width: 100%; }
+  html[data-os="retro311"] .task.active .t-name { background: var(--w-navy); color: #fff; }
+  html[data-os="retro311"] .tray { grid-area: tray; }
+  html[data-os="retro311"] .start-menu { left: 14px; top: 56px; }
+}
+html[data-os="retro311"] .start-btn {
+  width: auto; border: 0; border-radius: 0; border-bottom: 1px solid #000; background: #fff; color: #000;
+  padding: 2px 8px; font-size: 13px; font-weight: 700; letter-spacing: 0; justify-content: flex-start;
+}
+html[data-os="retro311"] .start-btn:hover, html[data-os="retro311"] .start-btn[aria-expanded="true"] { background: var(--w-navy); color: #fff; }
+html[data-os="retro311"] .task-sep { display: none; }
+html[data-os="retro311"] .task { border: 0; border-radius: 0; background: transparent; }
+html[data-os="retro311"] .task:hover { background: transparent; }
+html[data-os="retro311"] .task:hover .t-name { outline: 1px dotted #000; }
+html[data-os="retro311"] .task.active { background: transparent; border: 0; }
+html[data-os="retro311"] .task::before { display: none; }
+html[data-os="retro311"] .tray { border-top: 1px solid #000; background: var(--w-face); padding: 6px; }
+html[data-os="retro311"] .clock { background: var(--w-face); padding: 4px 2px; box-shadow: inset 1px 1px var(--w-shadow), inset -1px -1px #fff; }
+html[data-os="retro311"] .clock .time { font-size: 18px; font-weight: 700; letter-spacing: 1px; }
+html[data-os="retro311"] .clock .date { color: #000; }
+
+/* Menü */
+html[data-os="retro311"] .start-menu { border-radius: 0; padding: 0; width: 290px; background: #fff; border: 1px solid #000; box-shadow: 2px 2px 0 rgba(0,0,0,.6); animation: none; }
+html[data-os="retro311"] .start-head { display: none; }
+html[data-os="retro311"] .start-list { gap: 0; }
+html[data-os="retro311"] .start-item { border-radius: 0; padding: 3px 8px; gap: 8px; color: #000; }
+html[data-os="retro311"] .start-item .s-icon { width: 22px; height: 22px; }
+html[data-os="retro311"] .start-item.sub .s-icon { width: 20px; height: 20px; }
+html[data-os="retro311"] .start-item b { font-size: 13px; font-weight: 700; }
+html[data-os="retro311"] .start-item small { font-size: 11px; color: #404040; }
+html[data-os="retro311"] .start-item:hover, html[data-os="retro311"] .start-item:focus-visible { background: var(--w-navy); color: #fff; }
+html[data-os="retro311"] .start-item:hover small, html[data-os="retro311"] .start-item:focus-visible small { color: #fff; }
+html[data-os="retro311"] .grp-head[aria-expanded="true"] { background: transparent; }
+html[data-os="retro311"] .grp-head[aria-expanded="true"]:hover { background: var(--w-navy); }
+html[data-os="retro311"] .grp-head .chev { width: 0; height: 0; border: 4px solid transparent; border-left: 5px solid currentColor; border-right: 0; transform: none; }
+html[data-os="retro311"] .grp-head[aria-expanded="true"] .chev { transform: rotate(90deg); }
+html[data-os="retro311"] .grp-items { border-left: 0; margin-left: 0; padding: 0 0 2px 14px; gap: 0; }
+html[data-os="retro311"] .theme-sw { border-radius: 0; border: 1px solid #000; }
+html[data-os="retro311"] .theme-item .check { color: inherit; }
+
+/* Desktop-Symbole */
+html[data-os="retro311"] .icon { color: #fff; text-shadow: none; border-radius: 0; font-size: 12px; }
+html[data-os="retro311"] .icon .d-icon { background: none; border: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; border-radius: 0; }
+html[data-os="retro311"] .icon .d-icon svg { width: 36px; height: 36px; }
+html[data-os="retro311"] .icon span:last-child { padding: 0 3px; }
+html[data-os="retro311"] .icon:hover, html[data-os="retro311"] .icon:focus-visible { background: transparent; border-color: transparent; }
+html[data-os="retro311"] .icon:focus-visible span:last-child { outline: 1px dotted #fff; }
+html[data-os="retro311"] .icon.selected { background: transparent; border-color: transparent; }
+html[data-os="retro311"] .icon.selected span:last-child { background: var(--w-navy); }
+
+/* Fenster */
+html[data-os="retro311"] .window { border-radius: 0; padding: 1px; background: #fff; border: 3px solid var(--w-face); box-shadow: 0 0 0 1px #000, inset 0 0 0 1px #000; animation: none; }
+html[data-os="retro311"] .window.inactive { box-shadow: 0 0 0 1px #000, inset 0 0 0 1px #000; }
+html[data-os="retro311"] .window.maximized { border-radius: 0; }
+html[data-os="retro311"] .titlebar { height: 20px; padding: 0; gap: 0; border-bottom: 1px solid #000; background: var(--w-navy); color: #fff; }
+html[data-os="retro311"] .window.inactive .titlebar { opacity: 1; background: #fff; color: #000; }
+html[data-os="retro311"] .win-icon { display: none; }
+html[data-os="retro311"] .win-title { text-align: center; font-size: 13px; font-weight: 700; padding: 0 6px; }
+html[data-os="retro311"] .win-controls { display: contents; }
+html[data-os="retro311"] .wc {
+  width: 20px; height: 19px; flex: none; border: 0; border-left: 1px solid #000; border-radius: 0; background: var(--w-face);
+  box-shadow: inset 1px 1px #fff, inset -1px -1px var(--w-shadow); gap: 1px; align-content: center;
+}
+html[data-os="retro311"] .wc svg { display: none; }
+html[data-os="retro311"] .wc:hover, html[data-os="retro311"] .wc.close:hover { background: var(--w-face); }
+html[data-os="retro311"] .wc:active { box-shadow: inset 1px 1px var(--w-shadow); }
+html[data-os="retro311"] .wc.close { order: -1; border-left: 0; border-right: 1px solid #000; }
+html[data-os="retro311"] .wc.close::before { content: ""; width: 11px; height: 3px; background: #fff; outline: 1px solid var(--w-shadow); }
+html[data-os="retro311"] .wc.min::before { content: ""; border: 5px solid transparent; border-bottom: 0; border-top: 5px solid #000; }
+html[data-os="retro311"] .wc.max::before { content: ""; border: 5px solid transparent; border-top: 0; border-bottom: 5px solid #000; }
+html[data-os="retro311"] .wc.fill::before { content: ""; border: 4px solid transparent; border-top: 0; border-bottom: 4px solid #000; }
+html[data-os="retro311"] .wc.fill::after { content: ""; border: 4px solid transparent; border-bottom: 0; border-top: 4px solid #000; }
+html[data-os="retro311"] .win-body { background: #fff; }
+html[data-os="retro311"] .resize-handle::after { border-color: var(--w-shadow); border-radius: 0; }
+html[data-os="retro311"] .fill-exit { border-radius: 0; background: var(--w-face); color: #000; border: 1px solid #000; box-shadow: inset 1px 1px #fff, inset -1px -1px var(--w-shadow); font: 700 12px var(--w-font); backdrop-filter: none; -webkit-backdrop-filter: none; opacity: 1; }
+
+/* schmale Querformate: Programm-Manager nur mit Symbolen */
+@media (max-width: 760px) and (orientation: landscape), (max-height: 520px) and (orientation: landscape) {
+  html[data-os="retro311"] .taskbar { grid-template-columns: 1fr; grid-template-areas: "title" "start" "tasks" "tray"; }
+  html[data-os="retro311"] .w31-menu, html[data-os="retro311"] .w31-title span { display: none; }
+  html[data-os="retro311"] .w31-title i:last-child { display: none; }
+  html[data-os="retro311"] .tasks { grid-template-columns: 1fr; }
+  html[data-os="retro311"] .start-menu { left: 12px; top: 50px; }
+}
+/* Hochformat: graue Leiste unten */
+@media (orientation: portrait) {
+  html[data-os="retro311"] .taskbar { background: var(--w-face); border: 0; box-shadow: 0 0 0 1px #000, inset 1px 1px #fff, inset -1px -1px var(--w-shadow); }
+  html[data-os="retro311"] .start-btn { border: 1px solid #000; background: var(--w-face); box-shadow: inset 1px 1px #fff, inset -1px -1px var(--w-shadow); height: 40px; }
+  html[data-os="retro311"] .task.active { box-shadow: inset 1px 1px var(--w-shadow), inset -1px -1px #fff; }
+  html[data-os="retro311"] .tray { border: 0; background: transparent; }
+}
+
+/* ================================================================
+   OS Design: Retro Classic (Schwarz-Weiß, Nadelstreifen, Menüleiste oben)
+   ================================================================ */
+html[data-os="retromac"] {
+  --text: #000; --text-dim: #555; --accent: #000; --radius: 0;
+  --m-font: "Chicago", "ChicagoFLF", "Charcoal", "Geneva", "Lucida Grande", "Helvetica Neue", Arial, sans-serif;
+  --m-small: "Geneva", "Verdana", "Lucida Grande", Arial, sans-serif;
+  font-family: var(--m-font);
+}
+html[data-os="retromac"] body {
+  background-color: #7b85ad;
+  background-image: conic-gradient(#6f79a3 25%, #8791b9 0 50%, #6f79a3 0 75%, #8791b9 0);
+  background-size: 4px 4px;
+}
+html[data-os="retromac"] .glass { background: #fff; border: 1px solid #000; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+/* Menüleiste – in jeder Ausrichtung oben */
+html[data-os="retromac"] .taskbar {
+  left: 0; right: 0; top: 0; bottom: auto; width: auto; height: 22px;
+  flex-direction: row; align-items: stretch; gap: 0; padding: 0 8px;
+  background: #fff; border: 0; border-bottom: 1px solid #000; border-radius: 0; box-shadow: none;
+  font-size: 13px; font-weight: 700;
+}
+html[data-os="retromac"] .taskbar::before, html[data-os="retromac"] .taskbar::after {
+  content: ""; position: absolute; top: 0; width: 8px; height: 8px; pointer-events: none;
+  background: radial-gradient(circle at 100% 100%, transparent 7px, #000 7.5px);
+}
+html[data-os="retromac"] .taskbar::before { left: 0; }
+html[data-os="retromac"] .taskbar::after { right: 0; transform: scaleX(-1); }
+html[data-os="retromac"] .start-btn { order: 0; width: auto; flex: none; padding: 0 10px; height: auto; border: 0; border-radius: 0; background: transparent; font-size: 0; letter-spacing: 0; clip-path: none; }
+html[data-os="retromac"] .start-btn span::before { content: "⌘"; font-size: 17px; font-weight: 700; }
+html[data-os="retromac"] .start-btn:hover, html[data-os="retromac"] .start-btn[aria-expanded="true"] { background: #000; color: #fff; }
+html[data-os="retromac"] .cp-center { order: 1; display: flex; position: static; transform: none; height: auto; }
+html[data-os="retromac"] .cp-date, html[data-os="retromac"] .cp-time { display: none; }
+html[data-os="retromac"] .cp-title { display: flex; align-items: center; padding: 0 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 26vw; text-transform: capitalize; }
+html[data-os="retromac"] .mac-menus { order: 2; display: flex; font-weight: 400; }
+html[data-os="retromac"] .mac-menus span { display: flex; align-items: center; padding: 0 9px; white-space: nowrap; }
+html[data-os="retromac"] .task-sep { display: none; }
+html[data-os="retromac"] .tasks { order: 3; margin-left: auto; flex: 0 1 auto; flex-direction: row; align-items: stretch; gap: 0; overflow: hidden; }
+html[data-os="retromac"] .tasks:empty::after { display: none; }
+html[data-os="retromac"] .task { width: auto; height: auto; flex: none; padding: 0 6px; gap: 5px; border: 0; border-radius: 0; background: transparent; font-size: 13px; }
+html[data-os="retromac"] .task .t-icon { width: 16px; height: 16px; }
+html[data-os="retromac"] .task .t-name { display: none; }
+html[data-os="retromac"] .task.active .t-name { display: inline; max-width: 150px; }
+html[data-os="retromac"] .task.active { background: transparent; border: 0; }
+html[data-os="retromac"] .task:hover { background: #000; color: #fff; }
+html[data-os="retromac"] .task::before { display: none; }
+html[data-os="retromac"] .tray { order: 4; display: flex; align-items: center; border: 0; padding: 0 2px 0 10px; }
+html[data-os="retromac"] .clock { flex-direction: row; }
+html[data-os="retromac"] .clock .time { font-size: 13px; font-weight: 700; letter-spacing: 0; }
+html[data-os="retromac"] .clock .date { display: none; }
+html[data-os="retromac"] .desktop { inset: 22px 0 0 0; }
+
+/* Apfel-loses Menü: aufklappend unter dem ⌘ */
+html[data-os="retromac"] .start-menu {
+  left: 6px; top: 22px; bottom: auto; width: 290px; max-height: calc(100vh - 30px);
+  border-radius: 0; padding: 2px 0; background: #fff; border: 1px solid #000; box-shadow: 2px 2px 0 #000; animation: none;
+}
+html[data-os="retromac"] .start-head { display: none; }
+html[data-os="retromac"] .start-list { gap: 0; }
+html[data-os="retromac"] .start-item { border-radius: 0; padding: 3px 14px; gap: 9px; color: #000; }
+html[data-os="retromac"] .start-item .s-icon { width: 22px; height: 22px; }
+html[data-os="retromac"] .start-item.sub .s-icon { width: 20px; height: 20px; }
+html[data-os="retromac"] .start-item b { font-size: 13px; font-weight: 700; }
+html[data-os="retromac"] .start-item small { font: 11px var(--m-small); color: #555; }
+html[data-os="retromac"] .start-item:hover, html[data-os="retromac"] .start-item:focus-visible { background: #000; color: #fff; }
+html[data-os="retromac"] .start-item:hover small, html[data-os="retromac"] .start-item:focus-visible small { color: #fff; }
+html[data-os="retromac"] .grp-head[aria-expanded="true"] { background: transparent; }
+html[data-os="retromac"] .grp-head[aria-expanded="true"]:hover { background: #000; }
+html[data-os="retromac"] .grp-head .chev { width: 0; height: 0; border: 4px solid transparent; border-left: 5px solid currentColor; border-right: 0; transform: none; }
+html[data-os="retromac"] .grp-head[aria-expanded="true"] .chev { transform: rotate(90deg); }
+html[data-os="retromac"] .grp-items { border-left: 0; margin-left: 0; padding: 0 0 2px 16px; gap: 0; }
+html[data-os="retromac"] .theme-sw { border-radius: 0; border: 1px solid #000; }
+html[data-os="retromac"] .theme-item .check { color: inherit; }
+
+/* Desktop-Symbole rechts, Namen auf weißem Grund */
+html[data-os="retromac"] .icons {
+  left: auto; right: 12px; top: 12px; direction: rtl;
+  grid-auto-flow: column; grid-template-rows: repeat(auto-fill, 96px); grid-template-columns: none; justify-content: start;
+}
+html[data-os="retromac"] .icon { direction: ltr; height: 96px; color: #000; text-shadow: none; border-radius: 0; font: 12px var(--m-small); }
+html[data-os="retromac"] .icon .d-icon { background: none; border: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; border-radius: 0; }
+html[data-os="retromac"] .icon .d-icon svg { width: 36px; height: 36px; }
+html[data-os="retromac"] .icon span:last-child { background: #fff; padding: 0 3px; line-height: 1.25; }
+html[data-os="retromac"] .icon:hover, html[data-os="retromac"] .icon:focus-visible, html[data-os="retromac"] .icon.selected { background: transparent; border-color: transparent; }
+html[data-os="retromac"] .icon:focus-visible span:last-child { outline: 1px dotted #000; }
+html[data-os="retromac"] .icon.selected .d-icon svg { filter: brightness(.45); }
+html[data-os="retromac"] .icon.selected span:last-child { background: #000; color: #fff; }
+
+/* Fenster mit Nadelstreifen */
+html[data-os="retromac"] .window { border-radius: 0; background: #fff; border: 1px solid #000; box-shadow: 1px 1px 0 #000; animation: none; }
+html[data-os="retromac"] .window.inactive { box-shadow: 1px 1px 0 #000; }
+html[data-os="retromac"] .window.maximized { border-radius: 0; }
+html[data-os="retromac"] .titlebar {
+  height: 20px; padding: 0 5px; gap: 8px; border-bottom: 1px solid #000; background-color: #ddd;
+  background-image: repeating-linear-gradient(180deg, #fff 0 1px, #8a8a8a 1px 2px);
+  background-size: 100% 11px; background-position: 0 4px; background-repeat: no-repeat; background-origin: content-box;
+}
+html[data-os="retromac"] .window.inactive .titlebar { opacity: 1; background-image: none; }
+html[data-os="retromac"] .win-icon { display: none; }
+html[data-os="retromac"] .win-title { flex: 0 1 auto; margin: 0 auto; padding: 0 8px; background: #ddd; color: #000; font-size: 13px; font-weight: 700; text-align: center; line-height: 20px; }
+html[data-os="retromac"] .window.inactive .win-title { color: #888; }
+html[data-os="retromac"] .win-controls { display: contents; }
+html[data-os="retromac"] .wc {
+  position: relative; order: 2; width: 13px; height: 13px; flex: none; padding: 0; border: 1px solid #000; border-radius: 0;
+  background: #ddd; box-shadow: 0 0 0 2px #ddd, inset 1px 1px #fff, inset -1px -1px #888;
+}
+html[data-os="retromac"] .wc svg { display: none; }
+html[data-os="retromac"] .wc:hover, html[data-os="retromac"] .wc.close:hover { background: #ddd; }
+html[data-os="retromac"] .wc:active { background: #555; }
+html[data-os="retromac"] .window.inactive .wc { visibility: hidden; }
+html[data-os="retromac"] .wc.close { order: -1; }
+html[data-os="retromac"] .wc.max::before { content: ""; position: absolute; left: 1px; top: 1px; width: 5px; height: 5px; border: 1px solid #000; }
+html[data-os="retromac"] .wc.min::before { content: ""; position: absolute; left: 0; right: 0; top: 4px; height: 1px; border-top: 1px solid #000; border-bottom: 1px solid #000; }
+html[data-os="retromac"] .wc.fill svg { display: block; width: 9px; height: 9px; stroke: #000; stroke-width: 1.6; }
+html[data-os="retromac"] .win-body { background: #fff; }
+html[data-os="retromac"] .resize-handle { width: 15px; height: 15px; }
+html[data-os="retromac"] .resize-handle::before { content: ""; position: absolute; left: 3px; top: 3px; width: 5px; height: 5px; border: 1px solid #000; background: #fff; }
+html[data-os="retromac"] .resize-handle::after { right: 2px; bottom: 2px; width: 7px; height: 7px; border: 1px solid #000; border-radius: 0; }
+html[data-os="retromac"] .fill-exit { border-radius: 0; background: #fff; color: #000; border: 1px solid #000; box-shadow: 2px 2px 0 #000; font: 700 12px var(--m-font); backdrop-filter: none; -webkit-backdrop-filter: none; opacity: 1; }
+@media (max-width: 760px) {
+  html[data-os="retromac"] .mac-menus { display: none; }
+  html[data-os="retromac"] .task.active .t-name { display: none; }
+  html[data-os="retromac"] .cp-title { max-width: 46vw; }
+}
+@media (orientation: portrait) {
+  html[data-os="retromac"] .desktop { inset: 22px 0 0 0; }
+  html[data-os="retromac"] .icons { grid-auto-flow: column; grid-template-columns: none; }
+  html[data-os="retromac"] .window.maximized { border-radius: 0; }
+}
+
+/* ================================================================
+   OS Design: Atomdiesel (Atompunk & Dieselpunk, 3D-Reaktor im Hintergrund)
+   ================================================================ */
+html[data-os="atomdiesel"] {
+  --ad-brass: #c9a15a; --ad-brass2: #ecd096; --ad-brass-d: #7d5f2c; --ad-dark: #2a1d0b;
+  --ad-cream: #efe3c4; --ad-red: #c8352b; --ad-teal: #5fe3d0;
+  --text: var(--ad-cream); --text-dim: rgba(239, 227, 196, .62); --accent: var(--ad-brass);
+  --ad-font: "Futura", "Century Gothic", "Avenir Next", "Josefin Sans", "Trebuchet MS", sans-serif;
+  font-family: var(--ad-font);
+}
+html[data-os="atomdiesel"] body {
+  background: radial-gradient(120% 80% at 50% 115%, #c2702e 0%, #6b3a22 28%, #24201c 58%, #0e1315 100%);
+  color: var(--ad-cream);
+}
+html[data-os="atomdiesel"] .glass {
+  background: linear-gradient(180deg, rgba(58, 64, 60, .95), rgba(27, 31, 29, .96));
+  border: 2px solid var(--ad-brass-d);
+  box-shadow: 0 0 0 1px #000, inset 0 1px 0 rgba(255, 255, 255, .12), 0 18px 40px rgba(0, 0, 0, .6);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+
+/* Steuerpult unten (alle Ausrichtungen) */
+html[data-os="atomdiesel"] .taskbar {
+  left: 0; right: 0; top: auto; bottom: 0; width: auto; height: calc(66px + env(safe-area-inset-bottom));
+  flex-direction: row; align-items: center; gap: 12px; padding: 4px 14px env(safe-area-inset-bottom);
+  border: 0; border-top: 3px solid var(--ad-brass); border-radius: 0;
+  background:
+    radial-gradient(circle, #f6dea6 0 1.4px, #5c4219 2px, transparent 2.6px) 0 2px / 46px 10px repeat-x,
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .025) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, #4a504b 0%, #2c302e 45%, #1b1e1d 100%);
+  box-shadow: 0 -8px 26px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .15);
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+html[data-os="atomdiesel"] .start-btn {
+  width: 58px; height: 58px; flex: none; margin-top: -18px; padding: 0; border-radius: 50%; justify-content: center;
+  background: radial-gradient(circle at 35% 30%, #ff9478 0, #d8402e 32%, #8e1c14 74%, #560e09 100%);
+  border: 3px solid var(--ad-brass); box-shadow: 0 0 0 2px var(--ad-dark), 0 6px 12px rgba(0, 0, 0, .6), inset 0 -4px 7px rgba(0, 0, 0, .45);
+  color: #ffe9c8; font-size: 10px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; text-shadow: 0 1px 1px rgba(0, 0, 0, .7);
+  transition: transform .08s, filter .12s;
+}
+html[data-os="atomdiesel"] .start-btn:hover { background: radial-gradient(circle at 35% 30%, #ffa58c 0, #e24c38 32%, #9a2219 74%, #5e100b 100%); }
+html[data-os="atomdiesel"] .start-btn[aria-expanded="true"] { transform: translateY(2px); box-shadow: 0 0 0 2px var(--ad-dark), 0 2px 5px rgba(0, 0, 0, .6), inset 0 3px 7px rgba(0, 0, 0, .55); }
+html[data-os="atomdiesel"] .task-sep { width: 2px; height: 70%; margin: 0 2px; background: linear-gradient(transparent, var(--ad-brass), transparent); }
+html[data-os="atomdiesel"] .tasks { flex: 0 1 auto; flex-direction: row; align-items: center; gap: 8px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; min-width: 0; }
+html[data-os="atomdiesel"] .tasks:empty::after { content: "Keine Programme in Betrieb"; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1.5px; font-size: 11px; padding: 0; }
+html[data-os="atomdiesel"] .task {
+  width: auto; height: 40px; flex: none; padding: 0 16px 0 7px; gap: 8px; border-radius: 4px;
+  background: linear-gradient(180deg, #f3d995 0%, #c9a15a 46%, #9a7436 100%);
+  border: 1px solid #5c4219; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 2px 4px rgba(0, 0, 0, .55);
+  color: var(--ad-dark); font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; text-shadow: 0 1px 0 rgba(255, 240, 200, .6);
+}
+html[data-os="atomdiesel"] .task .t-icon { width: 26px; height: 26px; padding: 3px; border-radius: 50%; background: #171a19; box-shadow: inset 0 0 0 1px #5c4219, inset 0 0 6px #000; }
+html[data-os="atomdiesel"] .task .t-name { max-width: 140px; }
+html[data-os="atomdiesel"] .task:hover { filter: brightness(1.08); background: linear-gradient(180deg, #f3d995 0%, #c9a15a 46%, #9a7436 100%); }
+html[data-os="atomdiesel"] .task.active { border-color: #fff0c4; background: linear-gradient(180deg, #fbe7b2 0%, #d8b06a 46%, #a77f3e 100%); }
+html[data-os="atomdiesel"] .task::before { left: auto; right: 5px; top: 5px; width: 6px; height: 6px; border-radius: 50%; background: #3a2a10; transform: none; transition: none; box-shadow: inset 0 1px 1px rgba(0, 0, 0, .6); }
+html[data-os="atomdiesel"] .task.active::before { height: 6px; background: #7dffb0; box-shadow: 0 0 6px #7dffb0, 0 0 2px #fff; }
+html[data-os="atomdiesel"] .task.minimized { opacity: .7; }
+html[data-os="atomdiesel"] .tray { margin-left: auto; display: flex; align-items: center; gap: 14px; border: 0; padding: 0; }
+html[data-os="atomdiesel"] .ad-gauge {
+  display: block; position: relative; width: 50px; height: 50px; flex: none; border-radius: 50%;
+  border: 3px solid var(--ad-brass); box-shadow: 0 0 0 2px var(--ad-dark), inset 0 0 6px rgba(0, 0, 0, .5);
+  background:
+    radial-gradient(circle, var(--ad-cream) 0 54%, transparent 55%),
+    conic-gradient(from -120deg, #3f8f4a 0 120deg, #d6a128 0 180deg, #c8352b 0 240deg, var(--ad-cream) 0);
+}
+html[data-os="atomdiesel"] .ad-gauge i { position: absolute; left: calc(50% - 1px); bottom: 50%; width: 2px; height: 42%; background: #8e1c14; border-radius: 2px; transform-origin: 50% 100%; animation: adNeedle 7s ease-in-out infinite; }
+html[data-os="atomdiesel"] .ad-gauge::after { content: ""; position: absolute; left: calc(50% - 4px); top: calc(50% - 4px); width: 8px; height: 8px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f6dea6, #6b4f22); }
+html[data-os="atomdiesel"] .ad-gauge b { position: absolute; left: 0; right: 0; bottom: 7px; text-align: center; font-size: 7px; letter-spacing: 1px; color: var(--ad-dark); }
+@keyframes adNeedle { 0% { transform: rotate(-95deg); } 18% { transform: rotate(-40deg); } 22% { transform: rotate(-48deg); } 46% { transform: rotate(10deg); } 50% { transform: rotate(2deg); } 70% { transform: rotate(52deg); } 74% { transform: rotate(44deg); } 100% { transform: rotate(-95deg); } }
+html[data-os="atomdiesel"] .ad-nixie { display: flex; gap: 3px; padding: 5px 7px; border-radius: 7px; background: #120d0a; border: 2px solid var(--ad-brass-d); box-shadow: 0 0 0 1px #000, inset 0 0 10px #000; }
+html[data-os="atomdiesel"] .ad-nixie:empty { display: none; }
+html[data-os="atomdiesel"] .ad-nixie span {
+  width: 19px; height: 34px; display: grid; place-items: center; border-radius: 9px 9px 4px 4px;
+  background: radial-gradient(ellipse at 50% 35%, rgba(255, 160, 80, .16), rgba(18, 11, 7, .95) 72%);
+  border: 1px solid rgba(255, 200, 140, .22);
+  color: #ffb866; font: 300 23px/1 "DIN Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  text-shadow: 0 0 3px #ff7a1a, 0 0 9px #ff5a00, 0 0 16px rgba(255, 90, 0, .6);
+}
+html[data-os="atomdiesel"] .ad-nixie span.sep { width: 7px; background: none; border: 0; }
+html[data-os="atomdiesel"] .ad-nixie:not(:empty) ~ .clock { display: none; }
+html[data-os="atomdiesel"] .clock .time { color: var(--ad-brass2); }
+html[data-os="atomdiesel"] .desktop { inset: 0 0 calc(72px + env(safe-area-inset-bottom)) 0; }
+html[data-os="atomdiesel"] .icons { left: 18px; top: 18px; }
+
+/* Menü */
+html[data-os="atomdiesel"] .start-menu { left: 10px; top: auto; bottom: calc(80px + env(safe-area-inset-bottom)); width: 320px; max-height: calc(100vh - 100px); border-radius: 12px 12px 4px 4px; }
+html[data-os="atomdiesel"] .start-head { display: flex; align-items: center; gap: 8px; color: var(--ad-brass2); letter-spacing: 3px; border-bottom: 1px solid rgba(201, 161, 90, .4); margin-bottom: 6px; }
+html[data-os="atomdiesel"] .start-head::before { content: "⚛"; font-size: 22px; letter-spacing: 0; color: var(--ad-teal); text-shadow: 0 0 8px var(--ad-teal); }
+html[data-os="atomdiesel"] .start-head::after { content: "· Zentrale"; }
+html[data-os="atomdiesel"] .start-item { border-radius: 4px; color: var(--ad-cream); }
+html[data-os="atomdiesel"] .start-item b { font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 13px; }
+html[data-os="atomdiesel"] .start-item small { color: var(--text-dim); }
+html[data-os="atomdiesel"] .start-item:hover, html[data-os="atomdiesel"] .start-item:focus-visible { background: linear-gradient(180deg, #f3d995, #b48c4b); color: var(--ad-dark); }
+html[data-os="atomdiesel"] .start-item:hover small, html[data-os="atomdiesel"] .start-item:focus-visible small { color: rgba(42, 29, 11, .75); }
+html[data-os="atomdiesel"] .grp-head[aria-expanded="true"] { background: rgba(201, 161, 90, .16); }
+html[data-os="atomdiesel"] .grp-head .chev { border-color: var(--ad-brass); }
+html[data-os="atomdiesel"] .grp-items { border-left: 1px solid rgba(201, 161, 90, .35); }
+html[data-os="atomdiesel"] .start-item .s-icon:not(.theme-sw) { padding: 4px; border-radius: 50%; background: #151817; box-shadow: 0 0 0 2px var(--ad-brass-d), inset 0 0 6px #000; }
+html[data-os="atomdiesel"] .theme-sw { border-radius: 50%; border: 2px solid var(--ad-brass-d); }
+html[data-os="atomdiesel"] .theme-item .check { color: var(--ad-teal); }
+html[data-os="atomdiesel"] .theme-item:hover .check, html[data-os="atomdiesel"] .theme-item:focus-visible .check { color: var(--ad-dark); }
+
+/* Desktop-Symbole in Bullaugen */
+html[data-os="atomdiesel"] .icon { color: var(--ad-cream); text-shadow: 0 1px 2px #000, 0 0 8px rgba(0, 0, 0, .9); text-transform: uppercase; letter-spacing: 1px; font-size: 10.5px; font-weight: 700; border-radius: 10px; }
+html[data-os="atomdiesel"] .icon .d-icon {
+  width: 58px; height: 58px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #333a36, #111413 70%);
+  border: 3px solid var(--ad-brass); box-shadow: 0 0 0 2px var(--ad-dark), inset 0 0 10px #000, 0 6px 14px rgba(0, 0, 0, .6);
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+html[data-os="atomdiesel"] .icon .d-icon svg { width: 34px; height: 34px; }
+html[data-os="atomdiesel"] .icon:hover, html[data-os="atomdiesel"] .icon:focus-visible { background: rgba(201, 161, 90, .14); border-color: rgba(201, 161, 90, .4); }
+html[data-os="atomdiesel"] .icon.selected { background: rgba(95, 227, 208, .16); border-color: var(--ad-teal); }
+
+/* Fenster aus Stahl und Messing */
+html[data-os="atomdiesel"] .window {
+  border-radius: 12px 12px 6px 6px; background: #1b1e1d; border: 2px solid var(--ad-brass-d);
+  box-shadow: 0 0 0 1px #000, 0 24px 50px rgba(0, 0, 0, .65), inset 0 0 0 1px rgba(255, 220, 150, .15);
+}
+html[data-os="atomdiesel"] .window.inactive { box-shadow: 0 0 0 1px #000, 0 14px 30px rgba(0, 0, 0, .5); }
+html[data-os="atomdiesel"] .window.inactive .titlebar { opacity: 1; filter: saturate(.35) brightness(.78); }
+html[data-os="atomdiesel"] .window.maximized { border-radius: 10px 10px 4px 4px; }
+html[data-os="atomdiesel"] .titlebar {
+  height: 36px; padding: 0 12px 0 18px; gap: 10px; border-bottom: 2px solid var(--ad-dark); color: var(--ad-dark);
+  background:
+    radial-gradient(circle, #fff3cf 0 1.4px, #6b4f22 2.2px, transparent 2.8px) 5px 50% / 8px 8px no-repeat,
+    radial-gradient(circle, #fff3cf 0 1.4px, #6b4f22 2.2px, transparent 2.8px) right 3px top 50% / 8px 8px no-repeat,
+    repeating-linear-gradient(90deg, rgba(60, 40, 10, .07) 0 1px, transparent 1px 5px),
+    linear-gradient(180deg, #f2d690 0%, #c9a15a 42%, #a27c3c 62%, #caa25c 100%);
+}
+html[data-os="atomdiesel"] .win-icon { width: 24px; height: 24px; padding: 3px; border-radius: 50%; background: #151817; box-shadow: 0 0 0 1px #5c4219, inset 0 0 5px #000; }
+html[data-os="atomdiesel"] .win-title { font-size: 12.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 3px; text-shadow: 0 1px 0 rgba(255, 240, 200, .7); }
+html[data-os="atomdiesel"] .win-controls { gap: 7px; }
+html[data-os="atomdiesel"] .wc {
+  width: 22px; height: 22px; border-radius: 50%; border: 1px solid #5c4219;
+  background: radial-gradient(circle at 35% 30%, #fffaf0, var(--ad-cream) 40%, #b3a173 100%);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, .45), inset 0 -2px 3px rgba(0, 0, 0, .2);
+}
+html[data-os="atomdiesel"] .wc svg { width: 10px; height: 10px; stroke: var(--ad-dark); stroke-width: 1.8; }
+html[data-os="atomdiesel"] .wc:hover { background: radial-gradient(circle at 35% 30%, #fff, #fff3d6 40%, #c4b285 100%); }
+html[data-os="atomdiesel"] .wc:active { transform: translateY(1px); box-shadow: 0 1px 1px rgba(0, 0, 0, .45), inset 0 2px 3px rgba(0, 0, 0, .25); }
+html[data-os="atomdiesel"] .wc.close, html[data-os="atomdiesel"] .wc.close:hover { background: radial-gradient(circle at 35% 30%, #ff9a80, #d8402e 45%, #7e1a12 100%); }
+html[data-os="atomdiesel"] .wc.close:hover { filter: brightness(1.15); }
+html[data-os="atomdiesel"] .wc.close svg, html[data-os="atomdiesel"] .wc.close:hover svg { stroke: #ffe9d0; }
+html[data-os="atomdiesel"] .win-body { background: #151817; }
+html[data-os="atomdiesel"] .resize-handle::after { border-color: var(--ad-brass); }
+html[data-os="atomdiesel"] .fill-exit { border-radius: 0 0 10px 10px; border-color: var(--ad-brass); background: linear-gradient(#3b413d, #1d201f); color: var(--ad-brass2); font-family: var(--ad-font); text-transform: uppercase; letter-spacing: 1px; }
+
+@media (orientation: portrait), (max-width: 760px) {
+  html[data-os="atomdiesel"] .taskbar { height: calc(60px + env(safe-area-inset-bottom)); gap: 8px; padding: 4px 8px env(safe-area-inset-bottom); }
+  html[data-os="atomdiesel"] .start-btn { width: 48px; height: 48px; margin-top: -12px; font-size: 8.5px; letter-spacing: 1px; }
+  html[data-os="atomdiesel"] .task { width: 44px; height: 40px; padding: 0; justify-content: center; }
+  html[data-os="atomdiesel"] .task .t-name { display: none; }
+  html[data-os="atomdiesel"] .ad-gauge { display: none; }
+  html[data-os="atomdiesel"] .ad-nixie span:nth-child(n+6) { display: none; }
+  html[data-os="atomdiesel"] .desktop { inset: 0 0 calc(66px + env(safe-area-inset-bottom)) 0; }
+  html[data-os="atomdiesel"] .start-menu { left: 6px; bottom: calc(72px + env(safe-area-inset-bottom)); width: min(330px, calc(100vw - 12px)); }
+}
+html:not([data-os="atomdiesel"]) #bg3d { display: none; }

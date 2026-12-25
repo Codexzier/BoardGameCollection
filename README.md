@@ -11,6 +11,7 @@ minimieren und maximieren kann.
 | **Domino** | Anlege-Domino gegen 1–3 Computergegner, Ziel 100 Punkte, 5 Steindesigns | Kenney *Domino Pack* |
 | **Mahjong** | Solitaire („Schildkröte“, 144 Steine, immer lösbar) mit Zeitmessung oben, Rückgängig (Strg+Z), Tipp, Mischen, Pause | im Browser erzeugte SVGs |
 | **Rommé** | 110 Karten (2 × 52 + 6 Joker), 1–3 NPCs einstellbar, Erstauslage 40 Punkte (abschaltbar), Anlegen, Punktetabelle | Kenney *Boardgame Pack* |
+| **Mühle** | Neun-Steine-Mühle mit Setzen, Ziehen und Springen (mit 3 Steinen, abschaltbar). Steine in Mühlen sind geschützt. Gegen den Computer (Leicht/Mittel/Schwer, rechnet im Hintergrund per Web Worker) oder zu zweit an einem Gerät, freie Farbwahl, Rückgängig (Strg+Z), Tipp, Remis bei Stellungswiederholung oder 50 Zügen ohne Mühle, Siegstatistik, Spielstand bleibt gespeichert | im Browser erzeugtes SVG-Brett mit Holzmaserung |
 | **Entenjagd** | Schießbude, 2 Minuten Spielzeit, alle 30 Sekunden eine neue Stufe (schneller, kleiner, mehr Abtauchen), Magazin & Multiplikator | Kenney *Shooting Gallery* |
 | **Rennen** | 3 Runden gegen einen NPC. Strecken: Oval, L-Kurs, Acht. Fahrzeuge: Sportwagen und Motorrad (5 Farben). Menü mit Top-10-Bestenliste je Strecke | Kenney *Racing Pack* |
 | **Rennen 3D** | 3D-Rennen über 3 Runden gegen 1–3 Gegner auf denselben drei Strecken. Tageszeit (Tag, Abend, Nacht), Nebel (aus, leicht, dicht), Scheinwerfer, Straßenlaternen und Lichtkegel im Nebel, Bloom, Vignette, Filmkorn und Speed-Blur. Nach dem Rennen ein Replay mit automatischer Kino-Regie (TV-Kameras, Helikopter, Kamerafahrt, Vorbeiflug, Radkamera …), Zeitlupe bei Überholmanövern und im Ziel, Kinobalken und Tiefenunschärfe. Grafikstufen Niedrig/Mittel/Hoch | Kenney *Racing Kit* (3D), [Three.js](https://threejs.org) r170 |
@@ -31,6 +32,9 @@ Startmenü: **Spielesammlung** (alle Spiele, DevDesk nur hier – ohne Desktop-I
 **OS Design** (Start → OS Design, wird im Browser gespeichert):
 - **Normal** – helles Glas, Taskleiste links, Foto als Hintergrund.
 - **Cyberpunk** – dunkles Violett-Schwarz als Verlauf statt Foto, Neon-Rot und Mint, Monospace-Schrift, obere Leiste mit schrägen Segmenten (Start, Programme, Datum, aktives Programm, Uhrzeit), Fenster mit Terminal-Prompt im Titel und roter Statuszeile. Im Hochformat bleibt die Leiste unten.
+- **Retro 3.11** – im Stil von Windows 3.11: petrolfarbener Desktop, die Taskleiste ist ein angedocktes „Programm-Manager“-Fenster mit Menüzeile und Programmsymbolen, Fenster mit grauem 3D-Rahmen, navyblauer Titelleiste, Systemmenü-Feld links und Pfeil-Schaltflächen rechts. Im Hochformat graue Leiste unten.
+- **Retro Classic** – im Stil der Macs der 1990er: Menüleiste oben (⌘-Menü statt Logo, aktives Programm, Ablage, Bearbeiten …, Uhr), gerastertes Blau als Hintergrund, Symbole rechts mit weißen Namensschildern, Fenster in Schwarz-Weiß mit Nadelstreifen-Titelleiste und Schließfeld links.
+- **Atomdiesel** – eigenes Design aus Atompunk und Dieselpunk: animierter **3D-Hintergrund** (Three.js) mit Art-déco-Skyline in der Dämmerung, Reaktorturm mit schwebendem Atom und kreisenden Elektronen, Zahnrädern, Suchscheinwerfern und einem Zeppelin. Steuerpult unten mit rotem Start-Knopf, Messing-Tasten, Strahlungsanzeige und Röhrenuhr (Nixie); Fenster aus Messing und Stahl mit Nieten, Desktop-Symbole in Bullaugen. Der 3D-Hintergrund wird nur in diesem Design geladen, läuft gedrosselt und pausiert, wenn der Tab verborgen ist oder ein Fenster die Seite füllt; bei „Bewegung reduzieren“ bleibt er als Standbild stehen.
 
 **Fenster:** Minimieren, Maximieren, **Auf Webseite füllen** (das Programm deckt die ganze Seite inkl. Taskleiste ab; die Lasche oben in der Mitte oder Esc beendet den Modus) und Schließen.
 Im Hochformat (Smartphone) liegt die Taskleiste unten und zeigt laufende Programme nur als Icon.
@@ -87,7 +91,7 @@ python3 -m http.server 8000
 ```
 
 Danach `http://localhost:8000` öffnen. Ein Direktlink öffnet ein Spiel sofort, z. B. `index.html#mahjong`
-(`domino`, `mahjong`, `romme`, `duck`, `aquarium`, `racing`, `racing3d`, `space`, `devdesk`, `sketch`, `dicta`, `loop`).
+(`domino`, `mahjong`, `romme`, `muehle`, `duck`, `aquarium`, `racing`, `racing3d`, `space`, `devdesk`, `sketch`, `dicta`, `loop`).
 
 ### DevDesk – C++ (Prototyp)
 
@@ -120,7 +124,8 @@ Die Datei `.nojekyll` sorgt dafür, dass alle Dateien unverändert ausgeliefert 
 ## Struktur
 
 ```
-index.html, css/os.css, js/os.js   Desktop, Taskleiste, Fenstermanager
+index.html, css/os.css, js/os.js   Desktop, Taskleiste, Fenstermanager, OS Designs
+js/atom3d.js                       3D-Hintergrund des Designs „Atomdiesel“ (Three.js)
 apps/                              Anwendungen (SketchPainter, Diktiergerät, LoopStudio) und Info-Fenster
 games/common.css                   gemeinsames Aussehen der Spiele
 games/<spiel>/                     je ein Spiel (index.html + JavaScript)
@@ -134,3 +139,4 @@ assets/lib/tree-sitter/            C++-Parser für DevDesk (web-tree-sitter + tr
 
 Grafiken und Icons: [Kenney](https://www.kenney.nl), Lizenz CC0 (siehe `assets/LICENSE-kenney.txt` und `assets/icons/LICENSE-kenney.txt`).
 C++-Parser: [tree-sitter](https://tree-sitter.github.io) / tree-sitter-cpp, MIT-Lizenz (siehe `assets/lib/tree-sitter/`).
+3D (Rennen 3D, Hintergrund „Atomdiesel“): [Three.js](https://threejs.org) r170, MIT-Lizenz (siehe `assets/lib/three/LICENSE`).
